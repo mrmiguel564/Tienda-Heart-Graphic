@@ -1,0 +1,6 @@
+# Encabezados de Netlify (este archivo no se muestra en la web).
+# Pide a los buscadores que no indexen esta carpeta ni sus imágenes.
+/catalogo-hg26x
+  X-Robots-Tag: noindex, nofollow
+/catalogo-hg26x/*
+  X-Robots-Tag: noindex, nofollow
