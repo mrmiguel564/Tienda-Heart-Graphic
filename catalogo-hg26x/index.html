@@ -55,7 +55,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
   width:min(760px,calc(100% - 24px));animation:entra .8s var(--ease) both}
 .topbar .marca{height:26px;margin-right:auto;display:block}
 .topbar .marca svg{height:100%;width:auto;display:block}
-.topbar .l{padding:.55em .95em;border-radius:var(--pill);text-decoration:none;font-family:'Neulis',sans-serif;font-weight:700;font-size:.85rem;transition:background .25s}
+.topbar .l{padding:.55em .95em;border-radius:var(--pill);text-decoration:none;color:var(--ink);font-family:'Neulis',sans-serif;font-weight:700;font-size:.85rem;transition:background .25s}
 .topbar .l:hover{background:var(--lila-10)}
 .cartFab{display:inline-flex;align-items:center;gap:.5em;padding:.65em 1.1em;min-height:42px;border-radius:var(--pill);background:var(--ink);color:#fff;
   font-family:'Neulis',sans-serif;font-weight:700;font-size:.85rem;white-space:nowrap}
@@ -71,7 +71,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .cover>*{animation:entra .9s var(--ease) both}
 .cover h1{animation-delay:.08s}.cover p{animation-delay:.18s}.cover .trust{animation-delay:.28s}
 .pin{display:inline-block;font-weight:700;font-size:.82rem;letter-spacing:.04em;padding:.45em 1.1em;border-radius:var(--pill);background:#fff;border:1px solid var(--linea)}
-.cover h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:900;margin:20px auto 0;max-width:12ch}
+.cover h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:900;margin:0 auto;max-width:12ch}
 .cover h1 em{font-style:normal;background:linear-gradient(90deg,var(--celeste-deep),var(--lila-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cover p{font-size:clamp(1.02rem,1.8vw,1.2rem);color:var(--ink-soft);margin:18px auto 0;max-width:42ch}
 .trust{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
@@ -119,13 +119,16 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .add svg{width:14px;height:14px}
 .add:hover{border-color:var(--ink)}
 .add.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.meta{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:0 2px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:10px;padding:0 2px}
+/* el nombre necesita al menos ~7em: si la tarjeta es angosta, "Ver más" baja a su propia línea en vez de chocar con el texto */
+.meta>span:first-child{flex:1 1 7em;min-width:0}
 .code{font-weight:800;font-size:1.08rem;white-space:nowrap}
 .ttl{display:block;font-family:'Neulis',sans-serif;font-weight:700;font-size:1rem;line-height:1.25;margin-bottom:2px}
 .code.sm{font-size:.8rem!important;font-weight:700;color:var(--ink-soft)}
 .sub{display:block;font-size:.84rem;color:var(--ink-soft);margin-top:2px}
-.more{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:0;transition:background .3s,color .3s}
-.more svg{width:16px;height:16px}
+/* "Ver más": píldora con texto y flecha, ambos centrados en el mismo eje */
+.more{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 12px 0 15px;border-radius:999px;border:1.5px solid var(--ink);font-family:'Neulis',sans-serif;font-weight:700;font-size:.8rem;line-height:1;white-space:nowrap;transition:background .3s,color .3s}
+.more svg{width:15px;height:15px;display:block;flex:none}
 .card:hover .more{background:var(--ink);color:#fff}
 .badge{font-family:'Neulis',sans-serif;font-weight:700;font-size:.72rem;background:var(--celeste-10);border-radius:var(--pill);padding:.2em .7em;white-space:nowrap}
 
@@ -307,7 +310,6 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     <button class="cartFab" id="cartFab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>Tu pedido <b class="cnt" id="cartCnt">0</b></button>
   </nav>
   <header class="cover">
-    <span class="pin">Catálogo privado</span>
     <h1>Catálogo de <em>diseños</em></h1>
     <p>Elige el modelo que más te guste y lo personalizamos con tus datos, tu logo y tus colores.</p>
     <div class="trust"><span>Diseño gratis al agendar tu pedido</span><span>Despuntado gratis</span><span>Impresión de alta calidad</span></div>
@@ -435,7 +437,7 @@ function render() {
     list = s.items.filter(i => !onlyLogo || i.logo);
     h += `<div class="grid" style="--w:${s.w};--ar:${s.ar}">` + list.map((it, k) =>
       `<div class="cw" style="--i:${Math.min(k, 12)}"><button class="card" data-k="${k}" aria-label="Ver diseño ${it.code}"><span class="thumb"><img src="${it.imgs[0]}-t.webp" alt="" loading="lazy" decoding="async" draggable="false"></span>
-       <span class="meta"><span>${it.t ? `<span class="ttl">${it.t}</span>` : ''}<span class="code${it.t ? ' sm' : ''}">${it.code}</span>${it.imgs.length > 1 ? '<span class="sub">Exterior + interior</span>' : (it.tags ? `<span class="sub">${it.tags[0]}</span>` : '')}</span><span class="more">Ver más<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></span></button>${addBtn(it.code)}</div>`).join('') + '</div>';
+       <span class="meta"><span>${it.t ? `<span class="ttl">${it.t}</span>` : ''}<span class="code${it.t ? ' sm' : ''}">${it.code}</span>${it.imgs.length > 1 ? '<span class="sub">Exterior + interior</span>' : (it.tags ? `<span class="sub">${it.tags[0]}</span>` : '')}</span><span class="more">Ver más<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></svg></span></span></button>${addBtn(it.code)}</div>`).join('') + '</div>';
   }
   $('#content').innerHTML = h;
 }
