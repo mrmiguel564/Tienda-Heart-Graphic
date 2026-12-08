@@ -24,7 +24,10 @@
   --gutter:clamp(16px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* al tocar en el celular no se dibuja el recuadro azul del sistema; el borde de enfoque queda solo para teclado */
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
 body{font-family:NeulisAlt,'Segoe UI',sans-serif;color:var(--ink);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
 h1,h2,h3{font-family:Neulis,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.01em}
 img{display:block;max-width:100%}
@@ -60,6 +63,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav-buscar{display:none;width:40px;height:40px;border-radius:50%;place-items:center;border:1.5px solid var(--ink);margin-right:2px}
 .nav-buscar .ic{width:1.2em;height:1.2em}
 @media (max-width:720px){.nav a.l{display:none}.nav-buscar{display:grid}}
+.nav-buscar .x{display:none}
+.nav-buscar[aria-expanded=true]{background:var(--ink);color:#fff}
+.nav-buscar[aria-expanded=true] .lupa{display:none}.nav-buscar[aria-expanded=true] .x{display:block}
+/* panel de la lupa: todos los productos y agendas, se toca uno y se abre su ficha */
+.indice{position:fixed;z-index:49;top:72px;left:50%;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 92px);display:flex;flex-direction:column;
+  background:rgba(251,251,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--linea);border-radius:24px;
+  box-shadow:0 24px 50px -24px rgba(63,60,102,.55);overflow:hidden;opacity:0;visibility:hidden;transform:translate(-50%,-10px);
+  transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
+.indice.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .35s var(--ease)}
+.indice .buscar{width:auto;margin:14px 14px 6px;padding:.7em 1.1em}
+.indice-lista{overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 12px}
+.indice h3{font-size:.8rem;color:var(--ink-soft);padding:14px 10px 6px;font-weight:700}
+.indice-item{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:14px;transition:background .2s}
+.indice-item:hover,.indice-item:active{background:var(--lila-10)}
+.indice-item .mini{width:48px;height:48px;border-radius:12px;background:var(--celeste-10);display:grid;place-items:center;overflow:hidden}
+.indice-item .mini img{width:100%;height:100%;object-fit:cover}
+.indice-item.ag .mini{background:var(--lila-10)}.indice-item.ag .mini img{object-fit:contain;padding:4px}
+.indice-item b{display:block;font-family:Neulis;font-weight:700;font-size:.92rem;line-height:1.25}
+.indice-item small{color:var(--ink-soft);font-size:.8rem}
+.indice .vacio{padding:18px 10px;color:var(--ink-soft);font-size:.9rem}
 
 /* ================= HERO: el logo, el lema y los envíos a todo Chile ================= */
 .hero{min-height:min(86svh,820px);display:grid;place-items:center;padding:110px var(--gutter) 64px;text-align:center;
@@ -543,7 +566,8 @@ footer .redes .ic{width:19px;height:19px}
 .pie-ficha .btn{flex:1 1 200px}
 @media (max-width:820px){
   /* en celular la ficha es una hoja que sube: foto arriba (alto fijo) y el detalle debajo, todo con un solo scroll */
-  .ficha{top:auto;left:0;right:0;bottom:0;width:100%;height:92svh;border-radius:26px 26px 0 0;display:block;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%)}
+  .ficha{top:auto;left:0;right:0;bottom:0;width:100%;height:92svh;border-radius:26px 26px 0 0;display:block;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);
+    clip-path:inset(0 round 26px 26px 0 0)}   /* en iPhone, al cambiar el contenido las esquinas redondeadas se perdían; esto las mantiene */
   .escena{display:block}
   .ficha.pl{width:100%}
   .grande{padding:16px;height:44svh}.grande>img{inset:16px;width:calc(100% - 32px);height:calc(100% - 32px)}
@@ -598,9 +622,14 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   <a class="l" href="#productos" data-ir="planners">Planners</a>
   <a class="l" href="#testimonios">Testimonios</a>
   <a class="l" href="#contacto">Contacto</a>
-  <button class="nav-buscar" id="navBuscar" type="button" aria-label="Buscar productos"><svg class="ic"><use href="#i-lupa"/></svg></button>
+  <button class="nav-buscar" id="navBuscar" type="button" aria-label="Ver todos los productos" aria-expanded="false" aria-controls="indice"><svg class="ic lupa"><use href="#i-lupa"/></svg><svg class="ic x"><use href="#i-x"/></svg></button>
   <button class="pedido-btn" id="abrirPedido" type="button">Tu pedido <b id="cuenta">0</b></button>
 </nav>
+<div class="indice" id="indice" role="dialog" aria-label="Todos los productos" inert>
+  <label class="buscar"><svg class="ic"><use href="#i-lupa"/></svg><span class="sr">Filtrar</span>
+    <input id="qIndice" type="search" placeholder="Filtrar por nombre" autocomplete="off"></label>
+  <div class="indice-lista" id="indiceLista"></div>
+</div>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="inicio">
@@ -1483,7 +1512,28 @@ if (location.hash === "#politicas") abrirPoliticas();
 if (location.hash === "#planners"){ elegirVista("planners"); requestAnimationFrame(() => $("#productos").scrollIntoView()); }
 
 /* ---------- buscador (lupa del menú en celular) y botón para volver al catálogo ---------- */
-$("#navBuscar").onclick = () => { $("#productos").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); setTimeout(() => $("#q").focus({preventScroll:true}), reduce ? 0 : 600); };
+/* la lupa abre un panel con todos los productos y agendas; al tocar uno se abre su ficha */
+const indice = $("#indice"), navBuscar = $("#navBuscar");
+function pintarIndice(){
+  const q = norm($("#qIndice").value.trim()), ok = t => !q || norm(t).includes(q);
+  const prods = PRODUCTOS.filter(p => ok(p.n)), ags = PLANNERS.filter(a => ok(a.n));
+  const item = (attr, id, foto, n, precio, cls) => `<button type="button" class="indice-item${cls}" ${attr}="${id}"><span class="mini"><img src="${foto}" alt="" loading="lazy"></span>
+    <span><b>${esc(n)}</b><small>desde ${precio}</small></span></button>`;
+  $("#indiceLista").innerHTML = (prods.length ? `<h3>Productos</h3>` + prods.map(p => item("data-i", p.id, esLibro(p) ? PROD_IMG + p.paginas[0] : img(p.fotos[0], 240), p.n, clp(desde(p).total), "")).join("") : "")
+    + (ags.length ? `<h3>Planners y agendas</h3>` + ags.map(a => item("data-ipl", a.id, plTapa(a, 0), a.n, clp(plPrecio(a)), " ag")).join("") : "")
+    || `<p class="vacio">No hay productos con ese nombre.</p>`;
+}
+function verIndice(on){
+  indice.classList.toggle("on", on); indice.inert = !on; navBuscar.setAttribute("aria-expanded", on);
+  if (on){ $("#qIndice").value = ""; pintarIndice(); $("#indiceLista").scrollTop = 0; }
+}
+navBuscar.onclick = e => { e.stopPropagation(); verIndice(!indice.classList.contains("on")); };
+$("#qIndice").addEventListener("input", pintarIndice);
+$("#indiceLista").onclick = e => { const b = e.target.closest(".indice-item"); if (!b) return;
+  verIndice(false); b.dataset.ipl ? abrirPlanner(b.dataset.ipl) : abrirFicha(b.dataset.i); };
+document.addEventListener("click", e => { if (indice.classList.contains("on") && !indice.contains(e.target)) verIndice(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && indice.classList.contains("on")) verIndice(false); });
+addEventListener("resize", () => { if (getComputedStyle(navBuscar).display === "none") verIndice(false); });
 const subir = $("#subir");
 subir.onclick = () => $("#productos").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
 /* se esconde al llegar al pie, para no tapar los íconos de redes ni "Políticas de la tienda" */
