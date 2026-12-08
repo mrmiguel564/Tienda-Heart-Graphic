@@ -972,7 +972,8 @@ let agLista = Promise.resolve();   /* se reemplaza en DATOS EN VIVO (más abajo)
 function aviso(txt){ const a = $("#aviso"); a.textContent = txt; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
 
 /* ---------- CONSULTA: cinta que avanza sola ---------- */
-/* productos de la cinta (si alguno se desactiva en la planilla, simplemente no aparece) */
+/* productos de la cinta: los que tengan "si" en la columna "carrusel" de la planilla.
+   Si ninguno lo tiene (o la planilla no carga), se usa esta lista de respaldo. */
 const SALUD = [7, 6, 4, 5, 9, 13, 3];
 const panel = (p, clon) => { const d = desde(p); return `<button class="panel" type="button" data-id="${p.id}" ${clon ? 'aria-hidden="true" tabindex="-1"' : ""}>
   <div class="foto"><img src="${img(p.fotos[0], 700)}" srcset="${srcset(p.fotos[0], [400, 700, 1000])}" sizes="250px" alt="" loading="lazy"></div>
@@ -980,7 +981,8 @@ const panel = (p, clon) => { const d = desde(p); return `<button class="panel" t
 /* la lista va dos veces para que el bucle no tenga salto (la segunda copia es solo visual) */
 /* cada mitad debe tener un número par de tarjetas para que el celeste/lila no salte al reiniciar */
 function pintarCinta(){
-  const salud = SALUD.map(byId).filter(p => p && p.fotos.length);
+  const marcados = PRODUCTOS.filter(p => p.cinta && p.fotos.length);
+  const salud = marcados.length ? marcados : SALUD.map(byId).filter(p => p && p.fotos.length);
   const mitad = salud.length % 2 ? [...salud, ...salud] : salud;
   $("#pista").innerHTML = mitad.map((p, i) => panel(p, i >= salud.length)).join("") + mitad.map(p => panel(p, true)).join("");
 }
@@ -1507,7 +1509,7 @@ function jsonSuave(txt){
   } catch(_){ console.warn("Celda con JSON mal escrito, se ignora:", s.slice(0,120)); return null; }
 }
 
-/* "si" / "sí" / "x" / 1 / true = va en el carrusel de arriba */
+/* "si" / "sí" / "x" / 1 / true = va en la cinta de "Tu consulta" (columna "carrusel") */
 const esSi = v => /^(si|sí|s|x|1|true|yes)$/i.test(String(v ?? "").trim());
 
 function normColores(raw){
@@ -1595,7 +1597,8 @@ async function cargaProductos(){
       d: String(col(r, "descripcion") ?? ""), notas: String(col(r, "notas") ?? ""),
       mat: normMaterial(col(r, "material")).flatMap(m => [m.titulo, ...m.detalle]).filter(Boolean),
       fotos, paginas, cols: normColores(col(r, "colores")), vars, dcto: normDcto(col(r, "descuento")),
-      rotar: String(col(r, "rotar") ?? "si").trim().toLowerCase() !== "no" });
+      rotar: String(col(r, "rotar") ?? "si").trim().toLowerCase() !== "no",
+      cinta: esSi(col(r, "carrusel")) });
   });
   return lista;
 }
