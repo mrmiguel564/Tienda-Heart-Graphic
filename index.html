@@ -1005,12 +1005,19 @@ function pintarGuia(){
   const ej = {B5:"atrevete", A5:"mi-planner", A6:"mini-diario"}, izq = {B5:0, A5:7.2, A6:15.6};
   if (!Object.values(ej).every(plId)) return;   /* si la planilla oculta una de las agendas de ejemplo, la guía no se muestra */
   $("#guia").innerHTML = `<div class="guia-pila" aria-hidden="true">${Object.entries(ej).map(([t, id]) => { const a = plId(id), h = parseFloat(MEDIDAS[t][1].replace(",", "."));
-      return `<span class="guia-ag t-${t}" style="left:calc(var(--px) * ${izq[t]} + 4px);height:calc(var(--px) * ${h})">${tapaHTML(a, 0)}<b>${t}</b></span>`; }).join("")}</div>
+      return `<span class="guia-ag t-${t}" style="left:calc(var(--px) * ${izq[t]} + 4px);height:calc(var(--px) * ${h})">${tapaHTML(a, 0).replace(/ loading="lazy"/g, "")}<b>${t}</b></span>`; }).join("")}</div>
     <div class="guia-txt"><h3 id="t-guia">Guía de tamaños</h3><p>Así se ven nuestras agendas una al lado de la otra, a escala y con su anillado.</p>
       <ul class="guia-lista">${Object.keys(ej).map(t => { const [w, h] = MEDIDAS[t].map(x => parseFloat(x.replace(",", ".")));
         return `<li class="t-${t}"><i style="width:${Math.round(w * 1.1)}px;height:${Math.round(h * 1.1)}px"></i><div><b>${TAMANOS[t]}</b><br><span>Tamaño ${t}</span></div><em>${MEDIDAS[t].join(" × ")} cm</em></li>`; }).join("")}</ul></div>`;
 }
 pintarGuia();
+/* las portadas de la guía y de las primeras agendas se bajan apenas la página termina de cargar,
+   así al tocar "Planners y agendas" ya están listas y no aparecen de a poco */
+function precargarPlanners(){
+  const urls = new Set(["atrevete", "mi-planner", "mini-diario"].map(plId).filter(Boolean).concat(PLANNERS.slice(0, 6)).map(a => plTapa(a, 0)));
+  urls.forEach(u => { const i = new Image(); i.decoding = "async"; i.src = u; });
+}
+addEventListener("load", () => (window.requestIdleCallback || setTimeout)(precargarPlanners));
 $("#plPedirWa").href = waLink("¡Hola Heart Graphic! Quiero cotizar un planner con diseño personalizado. Mi idea es:");
 const FOTO_XL = [17, 19];   /* Cuadro Spotify y Mousepad */
 /* ---- libro animado: productos con 'paginas' (como el carnet tipo libro de la web) ---- */
@@ -1084,18 +1091,28 @@ function colorearFilas(){
 }
 const vistas = $("#vistas"), barra = vistas.querySelector(".gota");
 function moverBarra(){ const b = vistas.querySelector("[aria-selected=true]"); barra.style.left = b.offsetLeft + "px"; barra.style.width = b.offsetWidth + "px"; }
+/* aplica la vista que esté elegida en ese momento (siempre la última, aunque se toque muy rápido) */
+function aplicarVista(){
+  const cat = vista === "catalogo";
+  $("#bajadaVista").textContent = BAJADAS[vista];
+  $("#q").placeholder = cat ? "Buscar productos" : "Buscar planners";
+  $("#pedirCat").hidden = !cat; $("#pedirPl").hidden = cat;
+  $("#guia").hidden = cat;
+  $("#testimonios").hidden = !cat;   /* los testimonios son de productos del catálogo */
+  pintarGrilla();
+}
+let transVista = null;
 function elegirVista(v){
   vista = v;
   vistas.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.vista === v));
-  $("#bajadaVista").textContent = BAJADAS[v];
-  $("#q").placeholder = v === "catalogo" ? "Buscar productos" : "Buscar planners";
   moverBarra();
-  $("#pedirCat").hidden = v !== "catalogo"; $("#pedirPl").hidden = v === "catalogo";
-  $("#guia").hidden = v === "catalogo";
-  $("#testimonios").hidden = v !== "catalogo";   /* los testimonios son de productos del catálogo */
-  const cambiar = () => pintarGrilla();
-  if (document.startViewTransition && !reduce && !document.hidden){ const t = document.startViewTransition(cambiar); t.ready.catch(() => {}); t.finished.catch(() => {}); }
-  else cambiar();
+  /* si todavía va una transición (cambio muy rápido), se corta y se cambia directo, sin dejar restos de la vista anterior */
+  if (transVista){ transVista.skipTransition(); transVista = null; aplicarVista(); return; }
+  if (document.startViewTransition && !reduce && !document.hidden){
+    const t = transVista = document.startViewTransition(aplicarVista);
+    t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (transVista === t) transVista = null; });
+  }
+  else aplicarVista();
 }
 vistas.addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) elegirVista(b.dataset.vista); });
 document.querySelector("[data-ir=planners]").addEventListener("click", () => elegirVista("planners"));
