@@ -1591,8 +1591,12 @@ function normColores(raw){
      .map(c => ({...c, hex: c.hex.startsWith("#") ? c.hex : "#" + c.hex}));
 }
 
-/* material: un objeto {icono, titulo, detalle} o una lista de varios */
+/* material: texto simple separado por barras ("Opalina lisa 150 g | Gramaje 250 g | Impresión a color"),
+   cada trozo es una etiqueta. También acepta el formato antiguo: un objeto {icono, titulo, detalle} o una lista de varios */
 function normMaterial(raw){
+  const txt = String(raw ?? "").trim();
+  if (txt && !/^[\[{]/.test(txt))
+    return txt.split(/\s*[|·;\n]\s*/).map(x => x.trim()).filter(Boolean).map(t => ({icono: "", emoji: "", titulo: t, detalle: []}));
   const o = jsonSuave(raw);
   if (!o) return [];
   const suelto = m => m && typeof m === "object" &&
