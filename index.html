@@ -24,7 +24,10 @@
   --gutter:clamp(16px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* al tocar en el celular no se dibuja el recuadro azul del sistema; el borde de enfoque queda solo para teclado */
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
 body{font-family:NeulisAlt,'Segoe UI',sans-serif;color:var(--ink);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
 h1,h2,h3{font-family:Neulis,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.01em}
 img{display:block;max-width:100%}
@@ -60,6 +63,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav-buscar{display:none;width:40px;height:40px;border-radius:50%;place-items:center;border:1.5px solid var(--ink);margin-right:2px}
 .nav-buscar .ic{width:1.2em;height:1.2em}
 @media (max-width:720px){.nav a.l{display:none}.nav-buscar{display:grid}}
+.nav-buscar .x{display:none}
+.nav-buscar[aria-expanded=true]{background:var(--ink);color:#fff}
+.nav-buscar[aria-expanded=true] .lupa{display:none}.nav-buscar[aria-expanded=true] .x{display:block}
+/* panel de la lupa: todos los productos y agendas, se toca uno y se abre su ficha */
+.indice{position:fixed;z-index:49;top:72px;left:50%;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 92px);display:flex;flex-direction:column;
+  background:rgba(251,251,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--linea);border-radius:24px;
+  box-shadow:0 24px 50px -24px rgba(63,60,102,.55);overflow:hidden;opacity:0;visibility:hidden;transform:translate(-50%,-10px);
+  transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
+.indice.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .35s var(--ease)}
+.indice .buscar{width:auto;margin:14px 14px 6px;padding:.7em 1.1em}
+.indice-lista{overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 12px}
+.indice h3{font-size:.8rem;color:var(--ink-soft);padding:14px 10px 6px;font-weight:700}
+.indice-item{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:14px;transition:background .2s}
+.indice-item:hover,.indice-item:active{background:var(--lila-10)}
+.indice-item .mini{width:48px;height:48px;border-radius:12px;background:var(--celeste-10);display:grid;place-items:center;overflow:hidden}
+.indice-item .mini img{width:100%;height:100%;object-fit:cover}
+.indice-item.ag .mini{background:var(--lila-10)}.indice-item.ag .mini img{object-fit:contain;padding:4px}
+.indice-item b{display:block;font-family:Neulis;font-weight:700;font-size:.92rem;line-height:1.25}
+.indice-item small{color:var(--ink-soft);font-size:.8rem}
+.indice .vacio{padding:18px 10px;color:var(--ink-soft);font-size:.9rem}
 
 /* ================= HERO: el logo, el lema y los envíos a todo Chile ================= */
 .hero{min-height:min(86svh,820px);display:grid;place-items:center;padding:110px var(--gutter) 64px;text-align:center;
@@ -543,7 +566,8 @@ footer .redes .ic{width:19px;height:19px}
 .pie-ficha .btn{flex:1 1 200px}
 @media (max-width:820px){
   /* en celular la ficha es una hoja que sube: foto arriba (alto fijo) y el detalle debajo, todo con un solo scroll */
-  .ficha{top:auto;left:0;right:0;bottom:0;width:100%;height:92svh;border-radius:26px 26px 0 0;display:block;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%)}
+  .ficha{top:auto;left:0;right:0;bottom:0;width:100%;height:92svh;border-radius:26px 26px 0 0;display:block;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);
+    clip-path:inset(0 round 26px 26px 0 0)}   /* en iPhone, al cambiar el contenido las esquinas redondeadas se perdían; esto las mantiene */
   .escena{display:block}
   .ficha.pl{width:100%}
   .grande{padding:16px;height:44svh}.grande>img{inset:16px;width:calc(100% - 32px);height:calc(100% - 32px)}
@@ -598,9 +622,14 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   <a class="l" href="#productos" data-ir="planners">Planners</a>
   <a class="l" href="#testimonios">Testimonios</a>
   <a class="l" href="#contacto">Contacto</a>
-  <button class="nav-buscar" id="navBuscar" type="button" aria-label="Buscar productos"><svg class="ic"><use href="#i-lupa"/></svg></button>
+  <button class="nav-buscar" id="navBuscar" type="button" aria-label="Ver todos los productos" aria-expanded="false" aria-controls="indice"><svg class="ic lupa"><use href="#i-lupa"/></svg><svg class="ic x"><use href="#i-x"/></svg></button>
   <button class="pedido-btn" id="abrirPedido" type="button">Tu pedido <b id="cuenta">0</b></button>
 </nav>
+<div class="indice" id="indice" role="dialog" aria-label="Todos los productos" inert>
+  <label class="buscar"><svg class="ic"><use href="#i-lupa"/></svg><span class="sr">Filtrar</span>
+    <input id="qIndice" type="search" placeholder="Filtrar por nombre" autocomplete="off"></label>
+  <div class="indice-lista" id="indiceLista"></div>
+</div>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="inicio">
@@ -972,7 +1001,8 @@ let agLista = Promise.resolve();   /* se reemplaza en DATOS EN VIVO (más abajo)
 function aviso(txt){ const a = $("#aviso"); a.textContent = txt; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
 
 /* ---------- CONSULTA: cinta que avanza sola ---------- */
-/* productos de la cinta (si alguno se desactiva en la planilla, simplemente no aparece) */
+/* productos de la cinta: los que tengan "si" en la columna "carrusel" de la planilla.
+   Si ninguno lo tiene (o la planilla no carga), se usa esta lista de respaldo. */
 const SALUD = [7, 6, 4, 5, 9, 13, 3];
 const panel = (p, clon) => { const d = desde(p); return `<button class="panel" type="button" data-id="${p.id}" ${clon ? 'aria-hidden="true" tabindex="-1"' : ""}>
   <div class="foto"><img src="${img(p.fotos[0], 700)}" srcset="${srcset(p.fotos[0], [400, 700, 1000])}" sizes="250px" alt="" loading="lazy"></div>
@@ -980,7 +1010,8 @@ const panel = (p, clon) => { const d = desde(p); return `<button class="panel" t
 /* la lista va dos veces para que el bucle no tenga salto (la segunda copia es solo visual) */
 /* cada mitad debe tener un número par de tarjetas para que el celeste/lila no salte al reiniciar */
 function pintarCinta(){
-  const salud = SALUD.map(byId).filter(p => p && p.fotos.length);
+  const marcados = PRODUCTOS.filter(p => p.cinta && p.fotos.length);
+  const salud = marcados.length ? marcados : SALUD.map(byId).filter(p => p && p.fotos.length);
   const mitad = salud.length % 2 ? [...salud, ...salud] : salud;
   $("#pista").innerHTML = mitad.map((p, i) => panel(p, i >= salud.length)).join("") + mitad.map(p => panel(p, true)).join("");
 }
@@ -1003,12 +1034,19 @@ function pintarGuia(){
   const ej = {B5:"atrevete", A5:"mi-planner", A6:"mini-diario"}, izq = {B5:0, A5:7.2, A6:15.6};
   if (!Object.values(ej).every(plId)) return;   /* si la planilla oculta una de las agendas de ejemplo, la guía no se muestra */
   $("#guia").innerHTML = `<div class="guia-pila" aria-hidden="true">${Object.entries(ej).map(([t, id]) => { const a = plId(id), h = parseFloat(MEDIDAS[t][1].replace(",", "."));
-      return `<span class="guia-ag t-${t}" style="left:calc(var(--px) * ${izq[t]} + 4px);height:calc(var(--px) * ${h})">${tapaHTML(a, 0)}<b>${t}</b></span>`; }).join("")}</div>
+      return `<span class="guia-ag t-${t}" style="left:calc(var(--px) * ${izq[t]} + 4px);height:calc(var(--px) * ${h})">${tapaHTML(a, 0).replace(/ loading="lazy"/g, "")}<b>${t}</b></span>`; }).join("")}</div>
     <div class="guia-txt"><h3 id="t-guia">Guía de tamaños</h3><p>Así se ven nuestras agendas una al lado de la otra, a escala y con su anillado.</p>
       <ul class="guia-lista">${Object.keys(ej).map(t => { const [w, h] = MEDIDAS[t].map(x => parseFloat(x.replace(",", ".")));
         return `<li class="t-${t}"><i style="width:${Math.round(w * 1.1)}px;height:${Math.round(h * 1.1)}px"></i><div><b>${TAMANOS[t]}</b><br><span>Tamaño ${t}</span></div><em>${MEDIDAS[t].join(" × ")} cm</em></li>`; }).join("")}</ul></div>`;
 }
 pintarGuia();
+/* las portadas de la guía y de las primeras agendas se bajan apenas la página termina de cargar,
+   así al tocar "Planners y agendas" ya están listas y no aparecen de a poco */
+function precargarPlanners(){
+  const urls = new Set(["atrevete", "mi-planner", "mini-diario"].map(plId).filter(Boolean).concat(PLANNERS.slice(0, 6)).map(a => plTapa(a, 0)));
+  urls.forEach(u => { const i = new Image(); i.decoding = "async"; i.src = u; });
+}
+addEventListener("load", () => (window.requestIdleCallback || setTimeout)(precargarPlanners));
 $("#plPedirWa").href = waLink("¡Hola Heart Graphic! Quiero cotizar un planner con diseño personalizado. Mi idea es:");
 const FOTO_XL = [17, 19];   /* Cuadro Spotify y Mousepad */
 /* ---- libro animado: productos con 'paginas' (como el carnet tipo libro de la web) ---- */
@@ -1082,18 +1120,28 @@ function colorearFilas(){
 }
 const vistas = $("#vistas"), barra = vistas.querySelector(".gota");
 function moverBarra(){ const b = vistas.querySelector("[aria-selected=true]"); barra.style.left = b.offsetLeft + "px"; barra.style.width = b.offsetWidth + "px"; }
+/* aplica la vista que esté elegida en ese momento (siempre la última, aunque se toque muy rápido) */
+function aplicarVista(){
+  const cat = vista === "catalogo";
+  $("#bajadaVista").textContent = BAJADAS[vista];
+  $("#q").placeholder = cat ? "Buscar productos" : "Buscar planners";
+  $("#pedirCat").hidden = !cat; $("#pedirPl").hidden = cat;
+  $("#guia").hidden = cat;
+  $("#testimonios").hidden = !cat;   /* los testimonios son de productos del catálogo */
+  pintarGrilla();
+}
+let transVista = null;
 function elegirVista(v){
   vista = v;
   vistas.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.vista === v));
-  $("#bajadaVista").textContent = BAJADAS[v];
-  $("#q").placeholder = v === "catalogo" ? "Buscar productos" : "Buscar planners";
   moverBarra();
-  $("#pedirCat").hidden = v !== "catalogo"; $("#pedirPl").hidden = v === "catalogo";
-  $("#guia").hidden = v === "catalogo";
-  $("#testimonios").hidden = v !== "catalogo";   /* los testimonios son de productos del catálogo */
-  const cambiar = () => pintarGrilla();
-  if (document.startViewTransition && !reduce && !document.hidden){ const t = document.startViewTransition(cambiar); t.ready.catch(() => {}); t.finished.catch(() => {}); }
-  else cambiar();
+  /* si todavía va una transición (cambio muy rápido), se corta y se cambia directo, sin dejar restos de la vista anterior */
+  if (transVista){ transVista.skipTransition(); transVista = null; aplicarVista(); return; }
+  if (document.startViewTransition && !reduce && !document.hidden){
+    const t = transVista = document.startViewTransition(aplicarVista);
+    t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (transVista === t) transVista = null; });
+  }
+  else aplicarVista();
 }
 vistas.addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) elegirVista(b.dataset.vista); });
 document.querySelector("[data-ir=planners]").addEventListener("click", () => elegirVista("planners"));
@@ -1464,7 +1512,28 @@ if (location.hash === "#politicas") abrirPoliticas();
 if (location.hash === "#planners"){ elegirVista("planners"); requestAnimationFrame(() => $("#productos").scrollIntoView()); }
 
 /* ---------- buscador (lupa del menú en celular) y botón para volver al catálogo ---------- */
-$("#navBuscar").onclick = () => { $("#productos").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); setTimeout(() => $("#q").focus({preventScroll:true}), reduce ? 0 : 600); };
+/* la lupa abre un panel con todos los productos y agendas; al tocar uno se abre su ficha */
+const indice = $("#indice"), navBuscar = $("#navBuscar");
+function pintarIndice(){
+  const q = norm($("#qIndice").value.trim()), ok = t => !q || norm(t).includes(q);
+  const prods = PRODUCTOS.filter(p => ok(p.n)), ags = PLANNERS.filter(a => ok(a.n));
+  const item = (attr, id, foto, n, precio, cls) => `<button type="button" class="indice-item${cls}" ${attr}="${id}"><span class="mini"><img src="${foto}" alt="" loading="lazy"></span>
+    <span><b>${esc(n)}</b><small>desde ${precio}</small></span></button>`;
+  $("#indiceLista").innerHTML = (prods.length ? `<h3>Productos</h3>` + prods.map(p => item("data-i", p.id, esLibro(p) ? PROD_IMG + p.paginas[0] : img(p.fotos[0], 240), p.n, clp(desde(p).total), "")).join("") : "")
+    + (ags.length ? `<h3>Planners y agendas</h3>` + ags.map(a => item("data-ipl", a.id, plTapa(a, 0), a.n, clp(plPrecio(a)), " ag")).join("") : "")
+    || `<p class="vacio">No hay productos con ese nombre.</p>`;
+}
+function verIndice(on){
+  indice.classList.toggle("on", on); indice.inert = !on; navBuscar.setAttribute("aria-expanded", on);
+  if (on){ $("#qIndice").value = ""; pintarIndice(); $("#indiceLista").scrollTop = 0; }
+}
+navBuscar.onclick = e => { e.stopPropagation(); verIndice(!indice.classList.contains("on")); };
+$("#qIndice").addEventListener("input", pintarIndice);
+$("#indiceLista").onclick = e => { const b = e.target.closest(".indice-item"); if (!b) return;
+  verIndice(false); b.dataset.ipl ? abrirPlanner(b.dataset.ipl) : abrirFicha(b.dataset.i); };
+document.addEventListener("click", e => { if (indice.classList.contains("on") && !indice.contains(e.target)) verIndice(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && indice.classList.contains("on")) verIndice(false); });
+addEventListener("resize", () => { if (getComputedStyle(navBuscar).display === "none") verIndice(false); });
 const subir = $("#subir");
 subir.onclick = () => $("#productos").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
 /* se esconde al llegar al pie, para no tapar los íconos de redes ni "Políticas de la tienda" */
@@ -1507,7 +1576,7 @@ function jsonSuave(txt){
   } catch(_){ console.warn("Celda con JSON mal escrito, se ignora:", s.slice(0,120)); return null; }
 }
 
-/* "si" / "sí" / "x" / 1 / true = va en el carrusel de arriba */
+/* "si" / "sí" / "x" / 1 / true = va en la cinta de "Tu consulta" (columna "carrusel") */
 const esSi = v => /^(si|sí|s|x|1|true|yes)$/i.test(String(v ?? "").trim());
 
 function normColores(raw){
@@ -1522,8 +1591,12 @@ function normColores(raw){
      .map(c => ({...c, hex: c.hex.startsWith("#") ? c.hex : "#" + c.hex}));
 }
 
-/* material: un objeto {icono, titulo, detalle} o una lista de varios */
+/* material: texto simple separado por barras ("Opalina lisa 150 g | Gramaje 250 g | Impresión a color"),
+   cada trozo es una etiqueta. También acepta el formato antiguo: un objeto {icono, titulo, detalle} o una lista de varios */
 function normMaterial(raw){
+  const txt = String(raw ?? "").trim();
+  if (txt && !/^[\[{]/.test(txt))
+    return txt.split(/\s*[|·;\n]\s*/).map(x => x.trim()).filter(Boolean).map(t => ({icono: "", emoji: "", titulo: t, detalle: []}));
   const o = jsonSuave(raw);
   if (!o) return [];
   const suelto = m => m && typeof m === "object" &&
@@ -1595,7 +1668,8 @@ async function cargaProductos(){
       d: String(col(r, "descripcion") ?? ""), notas: String(col(r, "notas") ?? ""),
       mat: normMaterial(col(r, "material")).flatMap(m => [m.titulo, ...m.detalle]).filter(Boolean),
       fotos, paginas, cols: normColores(col(r, "colores")), vars, dcto: normDcto(col(r, "descuento")),
-      rotar: String(col(r, "rotar") ?? "si").trim().toLowerCase() !== "no" });
+      rotar: String(col(r, "rotar") ?? "si").trim().toLowerCase() !== "no",
+      cinta: esSi(col(r, "carrusel")) });
   });
   return lista;
 }

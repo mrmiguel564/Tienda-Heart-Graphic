@@ -113,6 +113,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .thumb img{position:absolute;top:9%;left:9%;width:82%;height:82%;object-fit:contain;display:block;
   filter:drop-shadow(0 14px 16px rgba(63,60,102,.2));transition:transform .7s var(--ease)}
 .card:hover .thumb img,.card:focus-visible .thumb img{transform:scale(1.05)}
+/* trípticos y carnets tipo libro: la foto ocupa más espacio en su recuadro, para que se luzcan en la vista previa */
+.grid[data-sec=tripticos] .thumb img,.grid[data-sec=libro] .thumb img{top:3%;left:3%;width:94%;height:94%}
+.cat[data-sec=tripticos] .catImg,.cat[data-sec=libro] .catImg{padding:4%}
 .add{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;border-radius:var(--pill);padding:.4em .85em .4em .65em;min-height:34px;
   background:rgba(255,255,255,.92);border:1px solid var(--linea);font-family:'Neulis',sans-serif;font-weight:700;font-size:.76rem;
   box-shadow:0 8px 18px -12px rgba(63,60,102,.6);transition:background .3s,color .3s}
@@ -203,6 +206,24 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .leaf{position:absolute;left:50%;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transform-origin:left center;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
 .leaf img{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:fill!important;filter:none!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 7px 7px 2px;box-shadow:0 0 0 1px rgba(63,60,102,.12)}
 .leaf .b{transform:rotateY(180deg);border-radius:7px 2px 2px 7px}
+/* tríptico y carnet tipo libro en 3D */
+.vImg.isX::after{display:none}
+.vImg.isX .xstage{display:grid}.vImg.isX #vImg{display:none}.vImg.is3d .xstage{display:none}
+.vImg.isX~#ctlX{display:flex}
+.xbook{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.1,.2,1)}
+.xleaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+.xleaf img{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:fill!important;filter:none!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(63,60,102,.12)}
+.xleaf .b{transform:rotateY(180deg)}
+.tri .p-l{left:0;transform-origin:right center}
+.tri .p-c{left:var(--pw)}
+.tri .p-r{left:calc(var(--pw) * 2);transform-origin:left center}
+.tri .p-l::after,.tri .p-r::after{content:"";position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tri .p-l::after{background:linear-gradient(to left,rgba(40,40,70,.10),transparent 45%)}
+.tri .p-r::after{background:linear-gradient(to right,rgba(40,40,70,.10),transparent 45%)}
+.libro .xleaf{left:50%;transform-origin:left center;transition-duration:1.15s;transition-timing-function:cubic-bezier(.55,0,.3,1)}
+.libro .xleaf img{border-radius:2px 6px 6px 2px}.libro .xleaf .b{border-radius:6px 2px 2px 6px}
+.libro .xleaf .ed{position:absolute;right:0;top:1px;bottom:1px;width:3px;background:#dfe8f1;transform-origin:right center;transform:rotateY(90deg)}
+#ctlX button:disabled{opacity:.4;pointer-events:none}
 .ctl3d{display:none;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .vImg.is3d+.ctl3d{display:flex}
 .ctl3d button{border:1.5px solid var(--linea);background:#fff;border-radius:var(--pill);padding:.45em 1.05em;min-height:38px;font-family:'Neulis',sans-serif;font-weight:700;font-size:.82rem;transition:background .3s,color .3s,border-color .3s}
@@ -215,6 +236,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .seg{display:inline-flex;padding:5px;border-radius:var(--pill);background:#fff;border:1px solid var(--linea);box-shadow:0 14px 30px -24px rgba(63,60,102,.55)}
 .seg button{border-radius:var(--pill);padding:.6em 1.15em;min-height:38px;font-family:'Neulis',sans-serif;font-weight:700;font-size:.85rem;color:var(--ink-soft);transition:background .35s,color .35s}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg:has(button:nth-child(6)) button{padding:.6em .5em}
 .nav{display:flex;gap:8px}
 .nav button{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;transition:background .3s,color .3s}
 .nav button:hover{background:var(--ink);color:#fff}
@@ -344,8 +366,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
         <div class="leaf"><img class="f" id="pIR" alt="" draggable="false"><img class="b" id="pBack" alt="" draggable="false"></div>
         <div class="leaf" id="mv"><img class="f" id="pFront" alt="" draggable="false"><img class="b" id="pIL" alt="" draggable="false"></div>
       </div></div></div>
+      <div class="stage xstage" id="stageX" aria-label="Diseño en 3D: desliza para girarlo"><div class="rot" id="rotX"><div class="xbook" id="bookX"></div></div></div>
     </div>
     <div class="ctl3d" id="ctl3d"><button data-a="close" aria-pressed="true">Cerrado</button><button data-a="open" aria-pressed="false">Abierto</button><button data-a="flip">Dar vuelta</button><span class="hint3d">Desliza el carnet para girarlo</span></div>
+    <div class="ctl3d" id="ctlX"></div>
     <div class="vBar"><div id="vSeg"></div><div class="nav"><button id="vPrev" aria-label="Diseño anterior">‹</button><button id="vNext" aria-label="Diseño siguiente">›</button></div></div>
     <p class="vNote" id="vNote" hidden></p>
     <div class="esq" id="esq" hidden><b class="esqT">¿Cómo quieres las esquinas del carnet?</b><div class="esqOps"><button type="button" data-e="punta" aria-pressed="false"><svg viewBox="0 0 96 80" aria-hidden="true"><rect x="10" y="14" width="44" height="58" rx="0" fill="#e3f6fd" stroke="#3f3c66" stroke-width="3"/><path d="M18 30h26M18 38h20M18 46h26M18 54h16" stroke="#3f3c66" stroke-width="2.4" stroke-linecap="round" opacity=".3"/><circle cx="54" cy="14" r="7" fill="none" stroke="#a88ee0" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M59 19l7 7" stroke="#a88ee0" stroke-width="2.4" stroke-linecap="round"/><circle cx="68" cy="38" r="24" fill="#fff" stroke="#3f3c66" stroke-width="3"/><clipPath id="cp0"><circle cx="68" cy="38" r="22.5"/></clipPath><g clip-path="url(#cp0)"><path d="M40 28 H78 V70 H40 Z" fill="#e3f6fd"/><path d="M40 28 H78 V70" fill="none" stroke="#3f3c66" stroke-width="5" stroke-linejoin="miter"/></g></svg><span>En punta<small>Todas rectas</small></span></button><button type="button" data-e="redondeada" aria-pressed="false"><svg viewBox="0 0 96 80" aria-hidden="true"><path d="M10 14 H43 a11 11 0 0 1 11 11 V61 a11 11 0 0 1 -11 11 H10 Z" fill="#efe9fe" stroke="#3f3c66" stroke-width="3" stroke-linejoin="round"/><path d="M18 30h26M18 38h20M18 46h26M18 54h16" stroke="#3f3c66" stroke-width="2.4" stroke-linecap="round" opacity=".3"/><circle cx="54" cy="14" r="7" fill="none" stroke="#a88ee0" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M59 19l7 7" stroke="#a88ee0" stroke-width="2.4" stroke-linecap="round"/><circle cx="68" cy="38" r="24" fill="#fff" stroke="#3f3c66" stroke-width="3"/><clipPath id="cp11"><circle cx="68" cy="38" r="22.5"/></clipPath><g clip-path="url(#cp11)"><path d="M40 28 H64 a14 14 0 0 1 14 14 V70 H40 Z" fill="#efe9fe"/><path d="M40 28 H64 a14 14 0 0 1 14 14 V70" fill="none" stroke="#3f3c66" stroke-width="5" stroke-linejoin="miter"/></g></svg><span>Redondeadas<small>Las 2 del lado derecho</small></span></button></div><p class="esqMsg" id="esqMsg" hidden>Elige el tipo de esquina para agregarlo a tu pedido.</p></div>
@@ -359,7 +383,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
   <div class="zCtl"><button class="zSide" id="zSide" hidden></button><button id="zOut" aria-label="Alejar">−</button><button id="zIn" aria-label="Acercar">+</button></div>
 </div>
 
-<script id="data" type="application/json">{"carnets": [{"code": "CV-01", "imgs": ["img/cv-01n-0", "img/cv-01n-1"], "logo": true, "d3": "cv-01n", "r": 0.6894}, {"code": "CV-02", "imgs": ["img/cv-02n-0", "img/cv-02n-1"], "logo": true, "d3": "cv-02n", "r": 0.6894}, {"code": "CV-03", "imgs": ["img/cv-03n-0", "img/cv-03n-1"], "logo": false, "d3": "cv-03n", "r": 0.6894}, {"code": "CV-04", "imgs": ["img/cv-04n-0", "img/cv-04n-1"], "logo": false, "d3": "cv-04n", "r": 0.643}, {"code": "CV-05", "imgs": ["img/cv-05n-0", "img/cv-05n-1"], "logo": false, "d3": "cv-05n", "r": 0.643}, {"code": "CV-06", "imgs": ["img/cv-06n-0", "img/cv-06n-1"], "logo": false, "d3": "cv-06n", "r": 0.643}, {"code": "CV-07", "imgs": ["img/cv-07n-0", "img/cv-07n-1"], "logo": false, "d3": "cv-07n", "r": 0.643}, {"code": "CV-08", "imgs": ["img/cv-08n-0", "img/cv-08n-1"], "logo": false, "d3": "cv-08n", "r": 0.643}, {"code": "CV-09", "imgs": ["img/cv-09n-0", "img/cv-09n-1"], "logo": false, "d3": "cv-09n", "r": 0.643}, {"code": "CV-10", "imgs": ["img/cv-10n-0", "img/cv-10n-1"], "logo": false, "d3": "cv-10n", "r": 0.643}, {"code": "CV-11", "imgs": ["img/cv-11n-0", "img/cv-11n-1"], "logo": false, "d3": "cv-11n", "r": 0.643}, {"code": "CV-12", "imgs": ["img/cv-12n-0", "img/cv-12n-1"], "logo": false, "d3": "cv-12n", "r": 0.643}, {"code": "CV-13", "imgs": ["img/cv-13n-0", "img/cv-13n-1"], "logo": true, "d3": "cv-13n", "r": 0.643}, {"code": "CV-14", "logo": false, "imgs": ["img/cv-14n-0", "img/cv-14n-1"], "d3": "cv-14n", "r": 0.643}, {"code": "CV-15", "logo": false, "imgs": ["img/cv-15n-0", "img/cv-15n-1"], "d3": "cv-15n", "r": 0.643}, {"code": "CV-16", "logo": false, "imgs": ["img/cv-16n-0", "img/cv-16n-1"], "d3": "cv-16n", "r": 0.6894}, {"code": "CV-17", "logo": false, "imgs": ["img/cv-17n-0", "img/cv-17n-1"], "d3": "cv-17n", "r": 0.643}, {"code": "CV-18", "logo": false, "imgs": ["img/cv-18n-0", "img/cv-18n-1"], "d3": "cv-18n", "r": 0.643}, {"code": "CV-19", "logo": false, "imgs": ["img/cv-19n-0", "img/cv-19n-1"], "d3": "cv-19n", "r": 0.643}], "recetarios": [{"code": "RC-01", "imgs": ["img/rm-01"], "logo": false}, {"code": "RC-02", "imgs": ["img/rm-02"], "logo": false}, {"code": "RC-03", "imgs": ["img/rm-03"], "logo": false}, {"code": "RC-04", "imgs": ["img/rm-04"], "logo": false}, {"code": "RC-05", "imgs": ["img/rm-05"], "logo": false}, {"code": "RC-06", "imgs": ["img/rm-06"], "logo": false}, {"code": "RC-07", "imgs": ["img/rm-07"], "logo": false}, {"code": "RC-08", "imgs": ["img/rm-08"], "logo": false}, {"code": "RC-09", "imgs": ["img/rm-09"], "logo": true}, {"code": "RC-10", "imgs": ["img/rc-15"], "logo": false}, {"code": "RC-11", "imgs": ["img/rc-16"], "logo": false}, {"code": "RC-12", "imgs": ["img/rc-17"], "logo": false}, {"code": "RC-13", "imgs": ["img/rc-18"], "logo": false}, {"code": "RC-14", "imgs": ["img/rc-21"], "logo": false}, {"code": "RC-15", "imgs": ["img/rc-20"], "logo": false}, {"code": "RC-16", "imgs": ["img/rm-17"], "logo": true}, {"code": "RC-17", "imgs": ["img/rm-13"], "logo": false}, {"code": "RC-18", "imgs": ["img/rm-14"], "logo": false}, {"code": "RC-19", "imgs": ["img/rc-19"], "logo": false}, {"code": "RC-20", "imgs": ["img/rm-15"], "logo": false}, {"code": "RC-21", "imgs": ["img/rm-16"], "logo": false}, {"code": "RC-22", "imgs": ["img/rc-22"], "logo": false}], "examenes": [{"code": "EX-01", "imgs": ["img/rm-10"], "logo": false, "t": "Solicitud de exámenes veterinarios"}, {"code": "EX-02", "imgs": ["img/rm-11"], "logo": false, "t": "Solicitud de exámenes veterinarios"}, {"code": "EX-03", "imgs": ["img/rm-12"], "logo": false, "t": "Solicitud de exámenes veterinarios"}, {"code": "EX-04", "imgs": ["img/ex-07"], "logo": false, "t": "Ficha de dermatología veterinaria"}, {"code": "EX-05", "imgs": ["img/ex-14"], "logo": false, "t": "Ficha de examen clínico veterinario", "tags": ["Foliado (numerado)"]}, {"code": "EX-06", "imgs": ["img/ex-11"], "logo": false, "t": "Solicitud de citología e histopatología"}, {"code": "EX-07", "imgs": ["img/ex-08"], "logo": false, "t": "Certificado de vacunación"}, {"code": "EX-08", "imgs": ["img/ex-12"], "logo": false, "t": "Certificado de vacunación"}, {"code": "EX-09", "imgs": ["img/ex-13"], "logo": false, "t": "Certificado de vacunación"}, {"code": "EX-10", "imgs": ["img/ex-10"], "logo": false, "t": "Certificado de vacunación antirrábica"}, {"code": "EX-11", "imgs": ["img/ex-09"], "logo": false, "t": "Comprobante de microchip"}, {"code": "EX-12", "imgs": ["img/rm-18"], "logo": true, "t": "Solicitud de exámenes dentales"}, {"code": "EX-13", "imgs": ["img/rm-19"], "logo": true, "t": "Solicitud de imágenes · Matrona"}, {"code": "EX-14", "imgs": ["img/rm-20"], "logo": true, "t": "Solicitud de exámenes · Matrona"}], "carta": [{"code": "TC-01", "imgs": ["img/tc-05"], "logo": false, "tags": ["Foliado (numerado)"]}, {"code": "TC-02", "imgs": ["img/tc-01"], "logo": false}, {"code": "TC-03", "imgs": ["img/tc-02"], "logo": false}, {"code": "TC-04", "imgs": ["img/tc-03"], "logo": false}, {"code": "TC-05", "imgs": ["img/tc-04"], "logo": false}, {"code": "TC-06", "imgs": ["img/tc-06"], "logo": false}]}</script>
+<script id="data" type="application/json">{"carnets": [{"code": "CV-01", "imgs": ["img/cv-01n-0", "img/cv-01n-1"], "logo": true, "d3": "cv-01n", "r": 0.6894}, {"code": "CV-02", "imgs": ["img/cv-02n-0", "img/cv-02n-1"], "logo": true, "d3": "cv-02n", "r": 0.6894}, {"code": "CV-03", "imgs": ["img/cv-03n-0", "img/cv-03n-1"], "logo": false, "d3": "cv-03n", "r": 0.6894}, {"code": "CV-04", "imgs": ["img/cv-04n-0", "img/cv-04n-1"], "logo": false, "d3": "cv-04n", "r": 0.643}, {"code": "CV-05", "imgs": ["img/cv-05n-0", "img/cv-05n-1"], "logo": false, "d3": "cv-05n", "r": 0.643}, {"code": "CV-06", "imgs": ["img/cv-06n-0", "img/cv-06n-1"], "logo": false, "d3": "cv-06n", "r": 0.643}, {"code": "CV-07", "imgs": ["img/cv-07n-0", "img/cv-07n-1"], "logo": false, "d3": "cv-07n", "r": 0.643}, {"code": "CV-08", "imgs": ["img/cv-08n-0", "img/cv-08n-1"], "logo": false, "d3": "cv-08n", "r": 0.643}, {"code": "CV-09", "imgs": ["img/cv-09n-0", "img/cv-09n-1"], "logo": false, "d3": "cv-09n", "r": 0.643}, {"code": "CV-10", "imgs": ["img/cv-10n-0", "img/cv-10n-1"], "logo": false, "d3": "cv-10n", "r": 0.643}, {"code": "CV-11", "imgs": ["img/cv-11n-0", "img/cv-11n-1"], "logo": false, "d3": "cv-11n", "r": 0.643}, {"code": "CV-12", "imgs": ["img/cv-12n-0", "img/cv-12n-1"], "logo": false, "d3": "cv-12n", "r": 0.643}, {"code": "CV-13", "imgs": ["img/cv-13n-0", "img/cv-13n-1"], "logo": true, "d3": "cv-13n", "r": 0.643}, {"code": "CV-14", "logo": false, "imgs": ["img/cv-14n-0", "img/cv-14n-1"], "d3": "cv-14n", "r": 0.643}, {"code": "CV-15", "logo": false, "imgs": ["img/cv-15n-0", "img/cv-15n-1"], "d3": "cv-15n", "r": 0.643}, {"code": "CV-16", "logo": false, "imgs": ["img/cv-16n-0", "img/cv-16n-1"], "d3": "cv-16n", "r": 0.6894}, {"code": "CV-17", "logo": false, "imgs": ["img/cv-17n-0", "img/cv-17n-1"], "d3": "cv-17n", "r": 0.643}, {"code": "CV-18", "logo": false, "imgs": ["img/cv-18n-0", "img/cv-18n-1"], "d3": "cv-18n", "r": 0.643}, {"code": "CV-19", "logo": false, "imgs": ["img/cv-19n-0", "img/cv-19n-1"], "d3": "cv-19n", "r": 0.643}], "recetarios": [{"code": "RC-01", "imgs": ["img/rm-01"], "logo": false}, {"code": "RC-02", "imgs": ["img/rm-02"], "logo": false}, {"code": "RC-03", "imgs": ["img/rm-03"], "logo": false}, {"code": "RC-04", "imgs": ["img/rm-04"], "logo": false}, {"code": "RC-05", "imgs": ["img/rm-05"], "logo": false}, {"code": "RC-06", "imgs": ["img/rm-06"], "logo": false}, {"code": "RC-07", "imgs": ["img/rm-07"], "logo": false}, {"code": "RC-08", "imgs": ["img/rm-08"], "logo": false}, {"code": "RC-09", "imgs": ["img/rm-09"], "logo": true}, {"code": "RC-10", "imgs": ["img/rc-15"], "logo": false}, {"code": "RC-11", "imgs": ["img/rc-16"], "logo": false}, {"code": "RC-12", "imgs": ["img/rc-17"], "logo": false}, {"code": "RC-13", "imgs": ["img/rc-18"], "logo": false}, {"code": "RC-14", "imgs": ["img/rc-21"], "logo": false}, {"code": "RC-15", "imgs": ["img/rc-20"], "logo": false}, {"code": "RC-16", "imgs": ["img/rm-17"], "logo": true}, {"code": "RC-17", "imgs": ["img/rm-13"], "logo": false}, {"code": "RC-18", "imgs": ["img/rm-14"], "logo": false}, {"code": "RC-19", "imgs": ["img/rc-19"], "logo": false}, {"code": "RC-20", "imgs": ["img/rm-15"], "logo": false}, {"code": "RC-21", "imgs": ["img/rm-16"], "logo": false}, {"code": "RC-22", "imgs": ["img/rc-22"], "logo": false}], "examenes": [{"code": "EX-05", "imgs": ["img/ex-14"], "logo": false, "t": "Ficha de examen clínico veterinario", "tags": ["Foliado (numerado)"]}, {"code": "EX-04", "imgs": ["img/ex-07"], "logo": false, "t": "Ficha de dermatología veterinaria"}, {"code": "EX-01", "imgs": ["img/rm-10"], "logo": false, "t": "Solicitud de exámenes veterinarios"}, {"code": "EX-02", "imgs": ["img/rm-11"], "logo": false, "t": "Solicitud de exámenes veterinarios"}, {"code": "EX-03", "imgs": ["img/rm-12"], "logo": false, "t": "Solicitud de exámenes veterinarios"}, {"code": "EX-06", "imgs": ["img/ex-11"], "logo": false, "t": "Solicitud de citología e histopatología"}, {"code": "EX-07", "imgs": ["img/ex-08"], "logo": false, "t": "Certificado de vacunación"}, {"code": "EX-08", "imgs": ["img/ex-12"], "logo": false, "t": "Certificado de vacunación"}, {"code": "EX-09", "imgs": ["img/ex-13"], "logo": false, "t": "Certificado de vacunación"}, {"code": "EX-10", "imgs": ["img/ex-10"], "logo": false, "t": "Certificado de vacunación antirrábica"}, {"code": "EX-11", "imgs": ["img/ex-09"], "logo": false, "t": "Comprobante de microchip"}, {"code": "EX-15", "t": "Consentimiento informado de esterilización", "imgs": ["img/ex-15"], "logo": false}, {"code": "EX-16", "t": "Consentimiento informado de eutanasia", "imgs": ["img/ex-16"], "logo": false}, {"code": "EX-12", "imgs": ["img/rm-18"], "logo": true, "t": "Solicitud de exámenes dentales"}, {"code": "EX-13", "imgs": ["img/rm-19"], "logo": true, "t": "Solicitud de imágenes · Matrona"}, {"code": "EX-14", "imgs": ["img/rm-20"], "logo": true, "t": "Solicitud de exámenes · Matrona"}], "carta": [{"code": "TC-01", "imgs": ["img/tc-05"], "logo": false, "tags": ["Foliado (numerado)"]}, {"code": "TC-02", "imgs": ["img/tc-01"], "logo": false}, {"code": "TC-03", "imgs": ["img/tc-02"], "logo": false}, {"code": "TC-04", "imgs": ["img/tc-03"], "logo": false}, {"code": "TC-05", "imgs": ["img/tc-04"], "logo": false}, {"code": "TC-06", "imgs": ["img/tc-06"], "logo": false}], "tripticos": [{"code": "TR-01", "imgs": ["img/tr-01m-0", "img/tr-01m-ext", "img/tr-01m-int"], "logo": false, "views": ["3D", "Foto", "Exterior", "Interior"], "tags": ["A4 doblado en 3"], "x3d": {"type": "tri", "id": "tr-01m", "r": 0.4712}}, {"code": "TR-02", "imgs": ["img/tr-02m-0", "img/tr-02m-ext", "img/tr-02m-int"], "logo": false, "views": ["3D", "Foto", "Exterior", "Interior"], "tags": ["A4 doblado en 3"], "x3d": {"type": "tri", "id": "tr-02m", "r": 0.4718}}, {"code": "TR-03", "imgs": ["img/tr-03m-0", "img/tr-03m-ext", "img/tr-03m-int"], "logo": false, "views": ["3D", "Foto", "Exterior", "Interior"], "tags": ["A4 doblado en 3"], "x3d": {"type": "tri", "id": "tr-03m", "r": 0.4718}}], "libro": [{"code": "LB-01", "imgs": ["img/lb-01m-0", "img/lb-01m-h1e", "img/lb-01m-h1i", "img/lb-01m-h2e", "img/lb-01m-h2i"], "logo": false, "views": ["3D", "Portada", "Tapas", "Int. 1", "Int. 2", "Int. 3"], "tags": ["2 hojas carta dobladas", "Corcheteado"], "x3d": {"type": "libro", "id": "lb-01m", "r": 0.647, "pages": 8}}, {"code": "LB-02", "imgs": ["img/lb-02m-0", "img/lb-02m-h1e", "img/lb-02m-h1i", "img/lb-02m-h2e", "img/lb-02m-h2i"], "logo": false, "views": ["3D", "Portada", "Tapas", "Int. 1", "Int. 2", "Int. 3"], "tags": ["2 hojas carta dobladas", "Corcheteado"], "x3d": {"type": "libro", "id": "lb-02m", "r": 0.6471, "pages": 8}}, {"code": "LB-03", "imgs": ["img/lb-03m-0", "img/lb-03m-h1e", "img/lb-03m-h1i", "img/lb-03m-h2e", "img/lb-03m-h2i"], "logo": false, "views": ["3D", "Portada", "Tapas", "Int. 1", "Int. 2", "Int. 3"], "tags": ["2 hojas carta dobladas", "Corcheteado"], "x3d": {"type": "libro", "id": "lb-03m", "r": 0.6471, "pages": 8}}], "talonarios": [{"code": "TL-01", "t": "Certificado de vacunación y microchip", "imgs": ["img/tl-01-0", "img/tl-01-1", "img/tl-01-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}, {"code": "TL-02", "t": "Certificado de vacunación", "imgs": ["img/tl-02-0", "img/tl-02-1", "img/tl-02-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}, {"code": "TL-03", "t": "Vacunación y desparasitación", "imgs": ["img/tl-03-0", "img/tl-03-1", "img/tl-03-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}, {"code": "TL-04", "t": "Vacunación antirrábica", "imgs": ["img/tl-04-0", "img/tl-04-1", "img/tl-04-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}, {"code": "TL-05", "t": "Registro de microchip", "imgs": ["img/tl-05-0", "img/tl-05-1", "img/tl-05-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}, {"code": "TL-06", "t": "Certificado de esterilización", "imgs": ["img/tl-06-0", "img/tl-06-1", "img/tl-06-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}, {"code": "TL-07", "t": "Comprobante de atención · Operativo", "imgs": ["img/tl-07-0", "img/tl-07-1", "img/tl-07-2"], "views": ["Folio 001", "Folio 002", "Folio 003"], "logo": false, "tags": ["Prepicado", "Foliado (numerado)", "Hoja gruesa (106 gramos)"]}]}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -369,10 +393,16 @@ const ICONS = {"carnets": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
 const SECTIONS = [
   {id:'carnets', name:'Carnets veterinarios', short:'Carnets', c:'#6cdaf4', items:D.carnets, w:'270px', ar:'4/3',
    text:'Carnets de control para mascotas. Cada modelo trae exterior e interior: tócalo para ver ambos.'},
+  {id:'libro', name:'Carnets tipo libro', short:'Tipo libro', c:'#cdb9f9', items:D.libro, w:'270px', ar:'4/3',
+   text:'Carnets corcheteados tipo libro: 2 hojas carta dobladas que forman 8 caras, con hojas internas para vacunas, desparasitaciones e historial.'},
+  {id:'tripticos', name:'Carnets tríptico', short:'Trípticos', c:'#a8e8f8', items:D.tripticos, w:'270px', ar:'4/3',
+   text:'Carnets de control en formato tríptico: hoja A4 doblada en tres. Cada modelo trae exterior e interior.'},
   {id:'recetarios', name:'Recetarios', short:'Recetarios', c:'#cdb9f9', items:D.recetarios, w:'200px', ar:'2/3',
    text:'Recetarios médicos, veterinarios, dentales y de óptica, con tus datos, logo y colores.'},
   {id:'examenes', name:'Exámenes y certificados', short:'Exámenes y certificados', c:'#a8e8f8', items:D.examenes, w:'200px', ar:'2/3',
    text:'Órdenes de exámenes de laboratorio, imágenes y dentales, y certificados (vacunas, antirrábica, viaje y más).'},
+  {id:'talonarios', name:'Mini talonarios de certificados', short:'Mini talonarios', c:'#d4c4fb', items:D.talonarios, w:'270px', ar:'4/3',
+   text:'Todos vienen prepicados y con folio: cada certificado se desprende fácil, lleva su número correlativo y queda un talón de respaldo. Impresos en hoja gruesa de 106 gramos.'},
   {id:'carta', name:'Talonarios carta', short:'Talonarios carta', c:'#b9a6f2', items:D.carta, w:'200px', ar:'2/3',
    text:'Formularios tamaño carta: fichas clínicas, órdenes de exámenes, indicaciones, consentimientos y certificados.'},
   {id:'pedir', name:'Cómo pedir', short:'Cómo pedir', c:'#bdeefb'}
@@ -410,12 +440,12 @@ $('#toHome').addEventListener('click', e => { e.preventDefault(); if (location.h
 const heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
 
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
-const HOME_IMG = {carnets: 'img/cv-01n-0-t.webp', recetarios: 'img/rm-01-t.webp', examenes: 'img/rm-10-t.webp', carta: 'img/tc-05-t.webp'};
+const HOME_IMG = {carnets: 'img/cv-01n-0-t.webp', tripticos: 'img/tr-01m-0-t.webp', libro: 'img/lb-01m-0-t.webp', talonarios: 'img/tl-01-0-t.webp', recetarios: 'img/rm-01-t.webp', examenes: 'img/rm-10-t.webp', carta: 'img/tc-05-t.webp'};
 function renderHome() {
   const cats = SECTIONS.filter(s => s.items && s.items.length);
   const extra = SECTIONS.filter(s => !(s.items && s.items.length));
   $('#content').innerHTML = `<div class="homeHead"><h2>Nuestros diseños</h2><p>Elige una categoría para ver todos sus modelos.</p></div>
-  <div class="cats">${cats.map((s, i) => `<button class="cat" data-go="${s.id}" style="--i:${i}"><span class="catImg"><img src="${HOME_IMG[s.id]}" alt="" draggable="false"></span><span class="catTxt"><span><b>${s.name}</b><small>${s.items.length} diseños</small></span><span class="arrow">${ARROW}</span></span></button>`).join('')}</div>
+  <div class="cats">${cats.map((s, i) => `<button class="cat" data-go="${s.id}" data-sec="${s.id}" style="--i:${i}"><span class="catImg"><img src="${HOME_IMG[s.id]}" alt="" draggable="false"></span><span class="catTxt"><span><b>${s.name}</b><small>${s.items.length} diseño${s.items.length === 1 ? '' : 's'}</small></span><span class="arrow">${ARROW}</span></span></button>`).join('')}</div>
   <div class="extras">${extra.map(s => `<button class="chip ext" data-go="${s.id}">${ICONS[s.id]}${s.name}</button>`).join('')}</div>`;
 }
 function render() {
@@ -435,9 +465,9 @@ function render() {
       <a class="btn wa" href="https://wa.me/${PHONE}?text=${encodeURIComponent('¡Hola! Vi el catálogo de diseños y quiero hacer un pedido.')}" target="_blank" rel="noopener">${WA_ICON} Escribir por WhatsApp</a></div>`;
   } else {
     list = s.items.filter(i => !onlyLogo || i.logo);
-    h += `<div class="grid" style="--w:${s.w};--ar:${s.ar}">` + list.map((it, k) =>
+    h += `<div class="grid" data-sec="${s.id}" style="--w:${s.w};--ar:${s.ar}">` + list.map((it, k) =>
       `<div class="cw" style="--i:${Math.min(k, 12)}"><button class="card" data-k="${k}" aria-label="Ver diseño ${it.code}"><span class="thumb"><img src="${it.imgs[0]}-t.webp" alt="" loading="lazy" decoding="async" draggable="false"></span>
-       <span class="meta"><span>${it.t ? `<span class="ttl">${it.t}</span>` : ''}<span class="code${it.t ? ' sm' : ''}">${it.code}</span>${it.imgs.length > 1 ? '<span class="sub">Exterior + interior</span>' : (it.tags ? `<span class="sub">${it.tags[0]}</span>` : '')}</span><span class="more">Ver más<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></svg></span></span></button>${addBtn(it.code)}</div>`).join('') + '</div>';
+       <span class="meta"><span>${it.t ? `<span class="ttl">${it.t}</span>` : ''}<span class="code${it.t ? ' sm' : ''}">${it.code}</span>${it.imgs.length > 1 && (!it.views || it.x3d) ? '<span class="sub">Exterior + interior</span>' : (it.tags ? `<span class="sub">${it.tags.join(' · ')}</span>` : '')}</span><span class="more">Ver más<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></svg></span></span></button>${addBtn(it.code)}</div>`).join('') + '</div>';
   }
   $('#content').innerHTML = h;
 }
@@ -460,7 +490,8 @@ function setSrc(el, low, high) {
 }
 function prefetchItem(it) {
   if (!it) return; it.imgs.forEach(s => getImg(`${s}.webp`));
-  if (it.imgs.length > 1) { const id = it.d3 || it.code.toLowerCase(); ['front', 'back', 'il', 'ir'].forEach(n => getImg(`img3d/${id}-${n}.webp`)); }
+  if (it.x3d) { const c = it.x3d; (c.type === 'tri' ? ['il','ic','ir','el','ec','er'] : [...Array(c.pages)].map((_, k) => 'p' + (k + 1))).forEach(n => getImg(`img3d/${c.id}-${n}.webp`)); }
+  if (it.imgs.length > 1 && !it.views) { const id = it.d3 || it.code.toLowerCase(); ['front', 'back', 'il', 'ir'].forEach(n => getImg(`img3d/${id}-${n}.webp`)); }
 }
 let auto = null;
 function stopAuto() { clearInterval(auto); auto = null; }
@@ -470,12 +501,15 @@ function show(anim) {
   const it = list[idx];
   const im = $('#vImg');
   $('#vTitle').innerHTML = `${it.code}<small>${it.t || cur.name}</small>`;
-  const has3d = it.imgs.length > 1;
-  const modes = has3d ? ['3D', 'Exterior', 'Interior'] : [];
-  const is3d = has3d && side === 0;
+  const hasViews = !!it.views;
+  const has3d = it.imgs.length > 1 && !hasViews;
+  const modes = hasViews ? it.views : (has3d ? ['3D', 'Exterior', 'Interior'] : []);
+  const is3d = has3d && side === 0, isX = !!it.x3d && side === 0;
   $('#vBox').classList.toggle('is3d', is3d);
-  if (is3d) { load3d(it); } else { { const b = it.imgs[has3d ? side - 1 : 0]; setSrc(im, `${b}-t.webp`, `${b}.webp`); } }
-  $('#vSeg').innerHTML = has3d ? `<div class="seg">${modes.map((n, i) => `<button aria-pressed="${i === side}" data-s="${i}">${n}</button>`).join('')}</div>` : '';
+  $('#vBox').classList.toggle('isX', isX);
+  if (isX) { loadX(it); requestAnimationFrame(sizeX); }
+  else if (is3d) { load3d(it); } else { { const b = it.imgs[hasViews ? (it.x3d ? side - 1 : side) : (has3d ? side - 1 : 0)]; setSrc(im, `${b}-t.webp`, `${b}.webp`); } }
+  $('#vSeg').innerHTML = modes.length ? `<div class="seg">${modes.map((n, i) => `<button aria-pressed="${i === side}" data-s="${i}">${n}</button>`).join('')}</div>` : '';
   $('#vTags').innerHTML = '<span>Personalizable con tus datos</span>' + (it.tags || []).map(t => `<span>${t}</span>`).join('');
   drawEsq(it);
   vAddLabel(it.code);
@@ -608,6 +642,147 @@ $('#ctl3d').addEventListener('click', e => {
   addEventListener('resize', () => { if ($('#vBox').classList.contains('is3d')) size3d(); });
 }
 
+/* ===== Tríptico y carnet tipo libro en 3D =====
+   Hojas rígidas que giran sobre sus pliegues (misma técnica que el carnet 3D de arriba).
+   Cada diseño trae "x3d": {type: 'tri' | 'libro', id, r (ancho/alto de una cara), pages (solo libro)}.
+   Imágenes en img3d/:
+     tríptico: <id>-il, -ic, -ir (interior izq/centro/der) y <id>-el, -ec, -er (exterior izq/centro/der)
+     libro:    <id>-p1 … -p8 (p1 portada, p8 contraportada), cada una con su versión -t (liviana). */
+const X = {key: '', type: '', r: 0.47, rx: 8, ry: -20, pw: 0, ph: 0, leaves: [], ang: {l: 16, r: 16}, step: 0, timers: []};
+const xClear = () => { X.timers.forEach(clearTimeout); X.timers = []; };
+const xLater = (ms, fn) => X.timers.push(setTimeout(fn, ms));
+const xFront = () => Math.round(X.ry / 360) * 360;
+const xBack = () => Math.abs(((X.ry % 360) + 540) % 360 - 180) > 90;   // true = se está viendo la parte de atrás
+
+function loadX(it) {
+  const c = it.x3d;
+  if (X.key !== c.id) {
+    xClear();
+    X.key = c.id; X.type = c.type; X.r = c.r;
+    const bk = $('#bookX');
+    bk.className = 'xbook ' + c.type;
+    if (c.type === 'tri') {
+      // la cara de atrás de cada panel: el interior izquierdo tiene detrás la portada (exterior derecho), etc.
+      const back = {l: 'r', c: 'c', r: 'l'};
+      bk.innerHTML = ['l', 'c', 'r'].map(p => `<div class="xleaf p-${p}"><img class="f" data-src="img3d/${c.id}-i${p}"><img class="b" data-src="img3d/${c.id}-e${back[p]}"></div>`).join('');
+      X.ang = {l: 16, r: 16}; X.rx = 8; X.ry = -20;
+    } else {
+      const n = c.pages / 2;
+      bk.innerHTML = Array.from({length: n}, (_, i) => `<div class="xleaf" style="--i:${i}"><img class="f" data-src="img3d/${c.id}-p${2 * i + 1}"><img class="b" data-src="img3d/${c.id}-p${2 * i + 2}"><i class="ed"></i></div>`).join('');
+      X.step = 0; X.rx = 10; X.ry = -24;
+    }
+    bk.querySelectorAll('img').forEach(im => { im.alt = ''; im.draggable = false; setSrc(im, `${im.dataset.src}-t.webp`, `${im.dataset.src}.webp`); });
+    X.leaves = [...bk.children];
+    drawCtlX();
+  }
+  sizeX();
+}
+
+function sizeX() {
+  const st = $('#stageX'); if (!st.clientWidth || !X.key) return;
+  const n = X.type === 'tri' ? 3 : 2;
+  const pw = Math.floor(Math.min(st.clientWidth * (X.type === 'tri' ? 0.3 : 0.44), (st.clientHeight - 40) * X.r));
+  X.pw = pw; X.ph = Math.round(pw / X.r);
+  const bk = $('#bookX');
+  bk.style.setProperty('--pw', pw + 'px'); bk.style.setProperty('--ph', X.ph + 'px');
+  bk.style.width = pw * n + 'px'; bk.style.height = X.ph + 'px';
+  applyX();
+}
+
+function applyX() {
+  $('#rotX').style.transform = `rotateX(${X.rx}deg) rotateY(${X.ry}deg)`;
+  const st = $('#stageX'), bk = $('#bookX'), pw = X.pw;
+  if (!pw) return;
+  const big = Math.max(1, Math.min(1.5, (st.clientHeight - 40) / X.ph, st.clientWidth * 0.8 / pw));
+  if (X.type === 'tri') {
+    const [L, , R] = X.leaves;
+    // el panel derecho queda debajo y el izquierdo encima al cerrar
+    R.style.transform = `translateZ(${X.ang.r > 90 ? 2 : 0.4}px) rotateY(${-X.ang.r}deg)`;
+    L.style.transform = `translateZ(${X.ang.l > 90 ? 4 : 0.4}px) rotateY(${X.ang.l}deg)`;
+    const shut = X.ang.l > 90 && X.ang.r > 90;
+    bk.style.transform = `scale(${shut ? big : 1})`;
+  } else {
+    const n = X.leaves.length;
+    X.leaves.forEach((lf, i) => {
+      const turned = i < X.step;
+      // cada hoja tiene un grosor: las de la derecha se apilan con la primera arriba; las pasadas, con la última arriba
+      lf.style.transform = `translateZ(${(turned ? i + 1 : n - i) * 2}px) rotateY(${turned ? -180 : 0}deg)`;
+    });
+    const t = X.step === 0 ? -1 : X.step === n ? 1 : 0;
+    const sc = t ? big : 1;
+    bk.style.transform = `translateX(${t * pw / 2 * sc}px) scale(${sc})`;
+  }
+  updCtlX();
+}
+
+function drawCtlX() {
+  const c = $('#ctlX');
+  c.innerHTML = X.type === 'tri'
+    ? '<button data-x="open">Abierto</button><button data-x="half">Medio cerrado</button><button data-x="close">Cerrado</button><button data-x="flip">Dar vuelta</button><span class="hint3d">Desliza el tríptico para girarlo</span>'
+    : '<button data-x="close">Cerrado</button><button data-x="prev" aria-label="Hoja anterior">‹ Volver</button><button data-x="next">Pasar hoja ›</button><button data-x="flip">Dar vuelta</button><span class="hint3d">Desliza el carnet para girarlo</span>';
+}
+function updCtlX() {
+  const q = a => $(`#ctlX [data-x="${a}"]`);
+  if (X.type === 'tri') {
+    const est = triEstado();
+    q('open') && q('open').setAttribute('aria-pressed', est === 0);
+    q('half') && q('half').setAttribute('aria-pressed', est === 1);
+    q('close') && q('close').setAttribute('aria-pressed', est === 2);
+  } else if (q('next')) {
+    q('close').setAttribute('aria-pressed', X.step === 0);
+    q('prev').disabled = X.step === 0;
+    q('next').disabled = X.step === X.leaves.length;
+  }
+}
+
+/* estados del tríptico: 0 abierto, 1 medio cerrado (solo la aleta derecha doblada), 2 cerrado */
+const triEstado = () => X.ang.l > 90 ? 2 : X.ang.r > 90 ? 1 : 0;
+function triIr(meta) {
+  xClear();
+  const desde = triEstado();
+  if (meta === desde) return;
+  if (meta < desde) { X.ry = xFront() - 20; X.rx = 8; }   // al abrir, se muestra de frente
+  /* se cierra primero la aleta derecha y después la izquierda; se abre al revés */
+  const pasos = meta > desde
+    ? [() => { X.ang.r = 180; }, () => { X.ang.l = 180; }].slice(desde, meta)
+    : [() => { X.ang.r = 16; }, () => { X.ang.l = 16; }].slice(meta, desde).reverse();
+  pasos.forEach((f, k) => k ? xLater(650 * k, () => { f(); applyX(); }) : (f(), applyX()));
+}
+function libroGo(step) {
+  xClear();
+  const n = X.leaves.length, from = X.step, to = Math.max(0, Math.min(n, step));
+  if (to === from) return;
+  if (xBack() && to > 0 && to < n) X.ry = xFront() - 12;  // si estaba dado vuelta, mostrarlo de frente para hojear
+  // varias hojas a la vez: una tras otra
+  const moving = to > from ? [...Array(to - from)].map((_, k) => from + k) : [...Array(from - to)].map((_, k) => from - 1 - k);
+  moving.forEach((i, k) => { X.leaves[i].style.transitionDelay = k * 0.22 + 's'; });
+  X.step = to; applyX();
+  xLater(1400 + moving.length * 220, () => X.leaves.forEach(lf => { lf.style.transitionDelay = ''; }));
+}
+
+$('#ctlX').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = b.dataset.x;
+  if (a === 'flip') { X.ry += 180; applyX(); return; }
+  if (X.type === 'tri') triIr({open: 0, half: 1, close: 2}[a]);
+  else libroGo(a === 'close' ? 0 : a === 'next' ? X.step + 1 : X.step - 1);
+});
+{
+  const st = $('#stageX'); let drag = null;
+  st.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, ry: X.ry, rx: X.rx, id: e.pointerId}; $('#rotX').classList.add('drag'); });
+  st.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 4) { try { st.setPointerCapture(drag.id); } catch (err) {} }
+    X.ry = drag.ry + dx * 0.6;
+    if (e.pointerType === 'mouse') X.rx = Math.max(-35, Math.min(35, drag.rx - dy * 0.3));
+    applyX();
+  });
+  const end = () => { if (drag) { X.ry = ((X.ry + 180) % 360 + 360) % 360 - 180; applyX(); } drag = null; requestAnimationFrame(() => $('#rotX').classList.remove('drag')); };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  addEventListener('resize', () => { if ($('#vBox').classList.contains('isX')) sizeX(); });
+}
+
 /* zoom */
 {
   const z = $('#zoom'), za = $('#zArea'), zi = $('#zImg');
@@ -648,20 +823,33 @@ $('#ctl3d').addEventListener('click', e => {
   addEventListener('resize', () => { if (z.classList.contains('open')) fit(); });
 }
 let zSideN = 0;
+/* zoom del tríptico desde el 3D: siempre el mockup con la cinta MUESTRA (nunca el diseño plano),
+   el exterior o el interior abierto completo, según cómo esté el tríptico. imgs: [portada, exterior, interior] */
+const zoomTri = () => { const it = list[idx]; return side === 0 && it.x3d && it.x3d.type === 'tri'; };
 function zoomShow() {
-  const it = list[idx], two = it.imgs.length > 1, b = $('#zSide');
+  const it = list[idx], b = $('#zSide');
+  if (zoomTri()) {
+    b.hidden = false; b.innerHTML = zSideN ? '‹ Ver exterior' : 'Ver interior ›';
+    openZoom(`${it.imgs[zSideN ? 2 : 1]}.webp`);
+    return;
+  }
+  const two = it.imgs.length > 1 && !it.views;
   b.hidden = !two;
   if (two) b.innerHTML = zSideN ? '‹ Ver exterior' : 'Ver interior ›';
-  openZoom(`${it.imgs[two ? zSideN : 0]}.webp`);
+  openZoom(`${it.imgs[it.views ? (it.x3d ? Math.max(0, side - 1) : side) : (two ? zSideN : 0)]}.webp`);
 }
-function zoomStart() { zSideN = side === 0 ? (openA ? 1 : 0) : Math.max(0, side - 1); zoomShow(); }
+function zoomStart() {
+  if (zoomTri()) zSideN = triEstado() === 2 || xBack() ? 0 : 1;   /* cerrado o dado vuelta: exterior; si no, interior */
+  else zSideN = side === 0 ? (openA ? 1 : 0) : Math.max(0, side - 1);
+  zoomShow();
+}
 $('#zSide').addEventListener('click', () => { zSideN = 1 - zSideN; zoomShow(); });
 $('#zBtn').addEventListener('click', zoomStart);
 $('#vImg').addEventListener('click', zoomStart);
 const close = () => { stopAuto(); $('#viewer').classList.remove('open'); document.body.style.overflow = ''; };
 $('#vClose').addEventListener('click', close);
 $('#velo').addEventListener('click', close);
-$('#vSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stopAuto(); const ns = +b.dataset.s; if (ns !== side) { side = ns; show(); if (side === 0) size3d(); } } });
+$('#vSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stopAuto(); const ns = +b.dataset.s; if (ns !== side) { side = ns; show(); if (side === 0 && !list[idx].views) size3d(); if (side === 0 && list[idx].x3d) sizeX(); } } });
 $('#vPrev').addEventListener('click', () => { idx = (idx - 1 + list.length) % list.length; side = 0; show(); startAuto(); });
 $('#vNext').addEventListener('click', () => { idx = (idx + 1) % list.length; side = 0; show(); startAuto(); });
 addEventListener('keydown', e => {
