@@ -24,7 +24,22 @@
   --gutter:clamp(16px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* el espacio de la barra de desplazamiento queda siempre reservado: al abrir o cerrar la ficha o el pedido nada se corre hacia los lados */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scrollbar-gutter:stable}
+/* barras de desplazamiento moradas (lila de la marca), con sus flechas, en la página y en los paneles */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--lila-10)}
+::-webkit-scrollbar-thumb{background:var(--lila-deep);border-radius:999px;border:3px solid var(--lila-10)}
+::-webkit-scrollbar-thumb:hover{background:#8f6fe0}
+::-webkit-scrollbar-corner{background:var(--lila-10)}
+::-webkit-scrollbar-button:single-button{display:block;width:12px;height:14px;background:var(--lila-10) no-repeat center/7px 7px}
+::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M5 2 9 8H1Z%27 fill=%27%23a78bef%27/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M5 8 1 2h8Z%27 fill=%27%23a78bef%27/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M2 5 8 1v8Z%27 fill=%27%23a78bef%27/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M8 5 2 9V1Z%27 fill=%27%23a78bef%27/%3E%3C/svg%3E")}
+.items::-webkit-scrollbar-track,.items::-webkit-scrollbar-button:single-button{background-color:var(--papel)}
+.items::-webkit-scrollbar-thumb{border-color:var(--papel)}
+@supports not selector(::-webkit-scrollbar){html,.items{scrollbar-color:var(--lila-deep) var(--lila-10)}}
 /* al tocar en el celular no se dibuja el recuadro azul del sistema; el borde de enfoque queda solo para teclado */
 *{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
@@ -275,7 +290,7 @@ s.antes{display:block;font-family:NeulisAlt;font-weight:400;font-size:.78em;colo
 .paso h3{font-size:1.25rem;margin-bottom:8px}
 .paso p{color:var(--ink-soft);font-size:.95rem;max-width:28ch}
 @media (max-width:820px){.pasos{grid-template-columns:1fr 1fr;row-gap:40px}.pasos::before{display:none}}
-@media (max-width:480px){.pasos{grid-template-columns:1fr}}
+@media (max-width:480px){.pasos{column-gap:16px;row-gap:30px}.paso .n{width:46px;height:46px;font-size:1.05rem;margin-bottom:14px}.paso h3{font-size:1.08rem}.paso p{font-size:.88rem}}
 
 /* ================= TESTIMONIOS: reseña editorial (foto del pedido + frase destacada) ================= */
 .resenas{max-width:1080px;margin:0 auto}
@@ -588,17 +603,45 @@ footer .redes .ic{width:19px;height:19px}
   padding:28px;display:flex;flex-direction:column;gap:14px;transform:translateX(calc(100% + 30px));transition:transform .6s var(--ease);box-shadow:var(--sombra)}
 .cajon.on{transform:none}
 .cajon h2{font-size:1.8rem}
-.items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.items{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px}
 .item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;background:#fff;border:1px solid var(--linea)}
 .item img{width:56px;height:56px;object-fit:contain;background:var(--lila-10);border-radius:12px;padding:4px}
 .item b{font-family:Neulis;display:block;font-size:.95rem}
 .item small{color:var(--ink-soft);font-size:.8rem}
-.item .q{font-size:.8rem;color:var(--ink-soft);text-decoration:underline;margin-top:2px}
+.item .q{font-family:Neulis;font-weight:700;font-size:.82rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-top:4px;padding:2px 0}
 .total{display:flex;justify-content:space-between;font-family:Neulis;font-weight:800;font-size:1.25rem;border-top:1px dashed var(--ink);padding-top:16px}
 .cajon .ayuda{font-size:.8rem;color:var(--ink-soft);text-align:center}
 body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios #pedWa,body.cargando-precios #pedIg{opacity:.55;pointer-events:none;cursor:progress}
-.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--ink);color:#fff;padding:.8em 1.3em;border-radius:999px;font-family:Neulis;font-weight:700;z-index:100;transition:transform .5s var(--ease),visibility 0s .5s;text-align:center;max-width:calc(100% - 32px)}
-.aviso.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,28px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:.8em 1.3em;border-radius:999px;font-family:Neulis;font-weight:700;z-index:100;
+  transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .7s ease,visibility 0s .8s;text-align:center;max-width:calc(100% - 32px)}
+/* entra subiendo y, al irse, baja y se desvanece completo (sin cortarse a la mitad) */
+.aviso.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .35s ease,visibility 0s}
+
+/* ===== animaciones del catálogo (solo vista Catálogo) ===== */
+/* 1) las tarjetas aparecen al bajar: la lámina se abre desde el centro, el producto sube y luego el nombre y el precio.
+   Se usa translate y scale (no transform) para no pelear con el zoom al pasar el mouse ni con las fotos que rotan */
+.grilla .tarjeta.revela .lamina{clip-path:inset(9% 9% 9% 9% round 22px);opacity:.001;transition:clip-path 1s var(--ease),opacity .5s var(--ease),background .4s}
+.grilla .tarjeta.revela .lamina>img{translate:0 22px;scale:.96;transition:opacity 1.2s ease,transform .7s var(--ease),translate 1s var(--ease) .15s,scale 1s var(--ease) .15s}
+.grilla .tarjeta.revela .fila,.grilla .tarjeta.revela .sello-dcto{opacity:0;translate:0 10px;transition:opacity .7s var(--ease) .3s,translate .8s var(--ease) .3s}
+.grilla .tarjeta.revela.in .lamina{clip-path:inset(0 round 22px);opacity:1}
+.grilla .tarjeta.revela.in .lamina>img{translate:none;scale:none}
+.grilla .tarjeta.revela.in .fila,.grilla .tarjeta.revela.in .sello-dcto{opacity:1;translate:none}
+/* 3) PC: la foto grande aparece suave cuando la ficha ya llegó */
+.ficha .grande.suave>img{transition:opacity .6s var(--ease) .3s,translate .8s var(--ease) .3s,scale .8s var(--ease) .3s,transform .5s var(--ease)}
+.ficha .grande.entra>img{opacity:0;translate:0 16px;scale:.97}
+/* 4) canasto: la foto cae al botón "Tu pedido", que se hunde y vuelve; cada producto entra al cajón desde la derecha */
+.pedido-btn svg.canasto{width:18px;height:18px;flex:none}
+.pedido-btn.pop svg.canasto{animation:canasto .6s var(--ease)}
+@keyframes canasto{30%{transform:translateY(2px) scale(.9)}60%{transform:translateY(-2px)}}
+/* celular: la barra con "Tu pedido" queda siempre nítida arriba, sobre el velo (no aparece y desaparece al abrir o cerrar la ficha) */
+@media (max-width:820px){.nav{z-index:85}}
+.aviso:has(.ok){white-space:nowrap}
+.aviso .ok{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.55em;border-radius:50%;background:var(--celeste);color:var(--ink);vertical-align:-.3em}
+.aviso .ok svg{width:.95em;height:.95em}
+.al-canasto{position:fixed;z-index:120;pointer-events:none;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(63,60,102,.25))}
+.items.entra .item{animation:entraItem .6s var(--ease) both}
+.items.entra .item:nth-child(2){animation-delay:.06s}.items.entra .item:nth-child(3){animation-delay:.12s}.items.entra .item:nth-child(n+4){animation-delay:.18s}
+@keyframes entraItem{from{opacity:0;translate:16px 0}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
@@ -623,7 +666,7 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   <a class="l" href="#testimonios">Testimonios</a>
   <a class="l" href="#contacto">Contacto</a>
   <button class="nav-buscar" id="navBuscar" type="button" aria-label="Ver todos los productos" aria-expanded="false" aria-controls="indice"><svg class="ic lupa"><use href="#i-lupa"/></svg><svg class="ic x"><use href="#i-x"/></svg></button>
-  <button class="pedido-btn" id="abrirPedido" type="button">Tu pedido <b id="cuenta">0</b></button>
+  <button class="pedido-btn" id="abrirPedido" type="button"><svg class="canasto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17l-1.6 8.6a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 9.5Z"/><path d="M8 9.5 11 4M16 9.5 13 4M9.5 13v3.5M14.5 13v3.5"/></svg>Tu pedido <b id="cuenta">0</b></button>
 </nav>
 <div class="indice" id="indice" role="dialog" aria-label="Todos los productos" inert>
   <label class="buscar"><svg class="ic"><use href="#i-lupa"/></svg><span class="sr">Filtrar</span>
@@ -998,7 +1041,10 @@ const PL_IMG = "assets/productos/planners/";
 let AG = null;
 let agLista = Promise.resolve();   /* se reemplaza en DATOS EN VIVO (más abajo) */
 
-function aviso(txt){ const a = $("#aviso"); a.textContent = txt; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
+function aviso(txt){ const a = $("#aviso"); a.textContent = txt;
+  /* en celular, con la ficha abierta, aparece sobre sus botones; la altura se fija al mostrarlo para que no salte si se cierra la ficha */
+  if (!a.classList.contains("on")) a.style.bottom = matchMedia("(max-width:820px)").matches && $("#ficha").classList.contains("on") ? "calc(92px + env(safe-area-inset-bottom))" : "";
+  a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
 
 /* ---------- CONSULTA: cinta que avanza sola ---------- */
 /* productos de la cinta: los que tengan "si" en la columna "carrusel" de la planilla.
@@ -1091,7 +1137,25 @@ if (!reduce) setInterval(() => {
   }, i * 350));
 }, 4200);
 function activaLibro(el){ if (!el) return; el._anim = animaLibro(el); ioLibro.observe(el); }
-function pintarGrilla(){
+/* 1) tarjetas que aparecen al bajar, de una en una; cada una solo la primera vez que se ve */
+const yaVistas = new Set();
+const ioRevela = new IntersectionObserver(es => {
+  let n = 0;
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target; ioRevela.unobserve(t); yaVistas.add(t.dataset.id);
+    setTimeout(() => t.classList.add("in"), (n++) * 110);
+  });
+}, {threshold:.25});
+function revelarTarjetas(animar){
+  ioRevela.disconnect();
+  if (!animar || reduce) return;   /* buscador o menos movimiento: quedan tal cual */
+  grilla.querySelectorAll(".tarjeta[data-id]").forEach(t => {
+    if (yaVistas.has(t.dataset.id)) return;
+    t.classList.add("revela"); ioRevela.observe(t);
+  });
+}
+function pintarGrilla(animar = true){
   const q = norm($("#q").value.trim());
   let html;
   if (vista === "catalogo"){
@@ -1112,6 +1176,7 @@ function pintarGrilla(){
   grilla.querySelectorAll(".lib").forEach(activaLibro);
   grilla.querySelectorAll(".lamina.rota").forEach(l => ioRota.observe(l));
   colorearFilas();
+  revelarTarjetas(vista === "catalogo" && animar !== false);
 }
 /* filas alternadas: una celeste, una lila */
 function colorearFilas(){
@@ -1147,7 +1212,7 @@ vistas.addEventListener("click", e => { const b = e.target.closest("[role=tab]")
 document.querySelector("[data-ir=planners]").addEventListener("click", () => elegirVista("planners"));
 /* el enlace a Testimonios vuelve al catálogo si estabas viendo planners */
 document.querySelector('.nav a[href="#testimonios"]').addEventListener("click", () => { if (vista !== "catalogo") elegirVista("catalogo"); });
-$("#q").addEventListener("input", pintarGrilla);
+$("#q").addEventListener("input", () => pintarGrilla(false));
 addEventListener("resize", () => { moverBarra(); colorearFilas(); });
 document.fonts.ready.then(moverBarra);
 pintarGrilla(); moverBarra();
@@ -1171,8 +1236,20 @@ document.querySelectorAll("[data-cerrar]").forEach(b => b.onclick = cerrar);
 addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 document.addEventListener("click", e => {
   const t = e.target.closest(".tarjeta,.panel"); if (!t) return;
-  t.dataset.pl ? abrirPlanner(t.dataset.pl) : abrirFicha(t.dataset.id);
+  t.dataset.pl ? abrirPlanner(t.dataset.pl) : abrirFicha(t.dataset.id, t.classList.contains("tarjeta") ? t : null);
 });
+/* medidas para la foto que cae al canasto */
+const esCel = () => matchMedia("(max-width:820px)").matches;
+const caja = r => ({left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px"});
+const rectDe = el => { const r = el.getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height}; };
+/* ---- 3) PC: la foto grande aparece suave cuando el panel ya llegó ---- */
+let finSuave = null;
+function entradaSuave(){
+  clearTimeout(finSuave);
+  grande.classList.add("suave", "entra");
+  requestAnimationFrame(() => requestAnimationFrame(() => grande.classList.remove("entra")));
+  finSuave = setTimeout(() => grande.classList.remove("suave"), 1200);
+}
 const grande = $("#grande");
 grande.onclick = e => {
   const h = e.target.closest("[data-h]");
@@ -1210,7 +1287,10 @@ function mostrarImg(src, previa){
   const ya = new Image(); ya.alt = ""; ya.src = previa || src; grande.replaceChildren(ya);
   if (!previa || previa === src) return;
   const hd = new Image(); hd.alt = ""; hd.src = src;
-  hd.onload = () => { if (mostrarImg.turno === turno) grande.replaceChildren(hd); };
+  const poner = () => { if (mostrarImg.turno !== turno) return;
+    if (grande.classList.contains("suave")) return setTimeout(poner, 150);   /* espera que termine la entrada suave: así no parpadea */
+    grande.replaceChildren(hd); };
+  hd.onload = poner;
 }
 const opcion = (attr, i, on, txt, sub, foto) => `<button type="button" class="opcion" ${attr}="${i}" aria-pressed="${on}">${foto ? `<img src="${foto}" alt="">` : ""}<i class="pt"></i><span>${txt}</span>${sub ? `<small>${sub}</small>` : ""}</button>`;
 const marcar = (box, b) => box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -1219,8 +1299,10 @@ const marcar = (box, b) => box.querySelectorAll("button").forEach(x => x.setAttr
 const F = {p:null, v:0, t:0, c:0, f:0, acab:null};
 /* elecciones obligatorias: no se puede agregar ni pedir sin marcarla */
 const OBLIGA = {9: {etq:"Color de la piocha", ops:["Dorada", "Plateada"], falta:"Elige si tu piocha es dorada o plateada"}};
-function abrirFicha(id){
+function abrirFicha(id, tarjeta){
   const p = byId(id), ob = OBLIGA[p.id]; Object.assign(F, {p, v:0, t:0, c:0, f:0, acab:null});
+  /* la ficha abre mostrando la misma foto que se ve en la tarjeta */
+  if (tarjeta && !esLibro(p)){ const fs = [...tarjeta.querySelectorAll(".lamina>img")], k = fs.findIndex(x => x.classList.contains("on")); if (k > 0) F.f = k; }
   ficha.classList.remove("pl"); P.tok++; grande.classList.toggle("xl", FOTO_XL.includes(p.id));
   $("#escena").style.background = "var(--celeste-10)";
   $("#detalle").innerHTML = `
@@ -1249,7 +1331,10 @@ function abrirFicha(id){
   $("#fAgregar").onclick = () => { if (!faltaElegir()) agregar({id:p.id, v:F.v, t:F.t, c:F.c, acab:F.acab}); };
   $("#fWa").onclick = e => { if (faltaElegir()) e.preventDefault(); };
   $("#mini").onclick = e => { const b = e.target.closest("button"); if (!b) return; F.f = +b.dataset.f; pintarFoto(); };
-  pintarFoto(); pintarEscala(); abrir(ficha);
+  pintarFoto(); pintarEscala();
+  const anima = !reduce && !esLibro(p) && p.fotos.length;
+  if (anima && !esCel()) entradaSuave();
+  abrir(ficha);
 }
 function pintarFoto(){
   if (esLibro(F.p)){ mostrarImg.turno = (mostrarImg.turno || 0) + 1; grande.classList.remove("zoom"); grande.innerHTML = htmlLibro(F.p.paginas); activaLibro(grande.querySelector(".lib")); }
@@ -1277,7 +1362,7 @@ function abrirPlanner(id){
   $("#escena").style.background = "var(--lila-10)";
   $("#detalle").innerHTML = `
     <div>${tieneDcto(a) ? `<span class="sello-dcto en-ficha">${etqDcto(a)}</span>` : ""}<h2 id="fNombre">${esc(a.n)}</h2><p class="d">${esc(a.d)}</p></div>
-    <div class="chips">${tallaHTML(a)}<span>${esc(a.formato)}</span></div>
+    <div class="chips">${tallaHTML(a)}${a.formato.split(/\s*[·|]\s*/).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>
     ${a.portadas.length > 1 ? `<div><span class="etq">Portada <small>${a.portadas.length} opciones</small></span>
       <div class="opciones portadas" id="pPort">${a.portadas.map((pt, i) => opcion("data-k", i, i === 0, esc(pt.nom), "", plTapa(a, i, true))).join("")}</div></div>` : ""}
     <label class="check perso"><input type="checkbox" id="pPerso"><span>Personaliza tu portada</span><b>+${clp(PERSO)}</b></label>
@@ -1390,26 +1475,55 @@ let pedido = [];
 const textoPedido = () => `¡Hola Heart Graphic! 💜 Quiero pedir:\n${pedido.map(linea).join("\n")}\nTotal: ${clp(pedido.reduce((s, it) => s + precioDe(it), 0))}`;
 try { pedido = (JSON.parse(localStorage.getItem("hg-maqueta-pedido2")) || []).filter(it => it.pl ? plId(it.pl) : byId(it.id)); } catch {}
 const guardar = () => { try { localStorage.setItem("hg-maqueta-pedido2", JSON.stringify(pedido)); } catch {} };
+/* foto del producto en el pedido: el carnet tipo libro usa su portada; si una foto no carga, se prueba la siguiente */
+const fotoPedido = p => esLibro(p) ? PROD_IMG + p.paginas[0] : img(p.fotos[0], 240);
+function respaldoFoto(e){
+  const im = e.target; if (!(im instanceof HTMLImageElement) || !im.closest("#items")) return;
+  const p = byId(+im.dataset.id); if (!p) return;
+  const lista = [...(esLibro(p) ? [PROD_IMG + p.paginas[0]] : []), ...p.fotos.map(u => img(u, 240))];
+  const k = lista.indexOf(im.getAttribute("src")) + 1;
+  if (k > 0 && k < lista.length) im.src = lista[k]; else im.style.visibility = "hidden";
+}
+document.addEventListener("error", respaldoFoto, true);
 function pintarPedido(){
   $("#cuenta").textContent = pedido.length;
   $("#items").innerHTML = pedido.length ? pedido.map((it, i) => {
     let foto, nom, det;
     if (it.pl){ const a = plId(it.pl); foto = plTapa(a, it.k, true); nom = a.n; det = `${it.q} un.${a.portadas.length > 1 ? " · " + esc(a.portadas[it.k].nom) : ""}${it.perso ? " · personalizada" : ""}`; }
-    else { const p = byId(it.id), [u] = tramos(p, it.v, it.c)[it.t]; foto = img(p.fotos[0], 240); nom = p.n;
+    else { const p = byId(it.id), [u] = tramos(p, it.v, it.c)[it.t]; foto = fotoPedido(p); nom = p.n;
       det = `${u} un.${p.vars.length > 1 ? " · " + esc(p.vars[it.v].v) : ""}${p.cols.length ? " · " + p.cols[it.c].nom : ""}${it.acab ? " · " + it.acab : ""}`; }
-    return `<div class="item"><img src="${foto}" alt=""><div><b>${esc(nom)}</b><small>${det}</small><br><button class="q" type="button" data-q="${i}">Quitar</button></div><b>${clp(precioDe(it))}</b></div>`;
+    return `<div class="item"><img src="${foto}" alt=""${it.pl ? "" : ` data-id="${it.id}"`}><div><b>${esc(nom)}</b><small>${det}</small><br><button class="q" type="button" data-q="${i}">Quitar</button></div><b>${clp(precioDe(it))}</b></div>`;
   }).join("") : `<p style="color:var(--ink-soft)">Tu pedido está vacío. Elige un producto del catálogo y agrégalo aquí.</p>`;
   $("#total").textContent = clp(pedido.reduce((s, it) => s + precioDe(it), 0));
   $("#pedWa").href = waLink(textoPedido());
   $("#pedAcciones").hidden = !pedido.length;
 }
 function agregar(it){
-  pedido.push(it); guardar(); pintarPedido(); cerrar();
-  const pb = $("#abrirPedido"); pb.classList.remove("pop"); void pb.offsetWidth; pb.classList.add("pop");
-  aviso("Agregado al pedido");
+  pedido.push(it); guardar(); pintarPedido();
+  const btn = $("#abrirPedido"), pop = () => { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); };
+  /* la ficha queda abierta; la foto (o la portada del planner) sube en curva hasta el canasto y,
+     al llegar, el número salta y abajo aparece "Añadido a tu pedido" */
+  const listo = () => { $("#cuenta").textContent = pedido.length; pop();
+    aviso("Añadido a tu pedido"); $("#aviso").insertAdjacentHTML("afterbegin", '<span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'); };
+  const foto = it.pl ? grande.querySelector(".libro2,.bloc") : grande.querySelector(":scope>img");
+  if (!foto || reduce) return listo();
+  const src = it.pl ? plTapa(plId(it.pl), it.k) : foto.currentSrc || foto.src;
+  const r0 = rectDe(foto), r1 = rectDe(btn), lado = Math.min(r0.w, r0.h) * .7;
+  const ini = {x: r0.x + (r0.w - lado) / 2, y: r0.y + (r0.h - lado) / 2, w: lado, h: lado};
+  const fin = {x: r1.x + 14, y: r1.y + r1.h / 2 - 12, w: 24, h: 24};
+  const medio = {x: (ini.x + fin.x) / 2, y: Math.max(8, Math.min(ini.y, fin.y) - 60), w: lado * .45, h: lado * .45};
+  $("#cuenta").textContent = pedido.length - 1;   /* el número sube cuando la foto llega al canasto */
+  const im = document.createElement("img"); im.className = "al-canasto"; im.alt = ""; im.src = src; document.body.appendChild(im);
+  im.animate([{...caja(ini), opacity: 1}, {...caja(medio), opacity: 1, offset: .45}, {...caja(fin), opacity: .2}],
+             {duration: 1300, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards"})
+    .finished.catch(() => {}).then(() => { im.remove(); listo(); });
 }
 $("#items").onclick = e => { const b = e.target.closest("[data-q]"); if (!b) return; pedido.splice(+b.dataset.q, 1); guardar(); pintarPedido(); };
-$("#abrirPedido").onclick = () => abrir(cajon);
+$("#abrirPedido").onclick = () => {
+  const its = $("#items");
+  if (!reduce){ its.classList.remove("entra"); void its.offsetWidth; its.classList.add("entra"); clearTimeout(its._t); its._t = setTimeout(() => its.classList.remove("entra"), 1000); }
+  abrir(cajon);
+};
 /* Instagram no permite dejar el mensaje escrito: copiamos el pedido y abrimos el chat */
 $("#pedIg").onclick = async () => {
   try { await navigator.clipboard.writeText(textoPedido()); aviso("Pedido copiado: pégalo en el chat de Instagram"); }
