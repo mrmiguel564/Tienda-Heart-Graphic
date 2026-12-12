@@ -225,7 +225,8 @@ s.antes{display:block;font-family:NeulisAlt;font-weight:400;font-size:.78em;colo
 .escala .t s.antes,.paso-cant s.antes{display:inline;margin-right:6px}
 .panel .desde s.antes{display:inline;margin-right:4px}
 .tarjeta,.panel{position:relative}
-.sello-dcto{position:absolute;top:14px;left:14px;z-index:3;background:var(--ink);color:#fff;font-family:Neulis;font-weight:800;font-size:.85rem;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(63,60,102,.25)}
+.sello-dcto{position:absolute;top:14px;left:14px;z-index:3;background:var(--ink);color:#fff;font-family:Neulis;font-weight:800;font-size:1.08rem;padding:8px 15px;border-radius:999px;box-shadow:0 4px 14px rgba(63,60,102,.25)}
+@media (max-width:560px){.sello-dcto{font-size:.95rem;padding:7px 13px;top:12px;left:12px}}
 .sello-dcto.en-ficha{position:static;display:inline-block;margin-bottom:10px;font-size:.78rem;box-shadow:none;background:var(--lila);color:var(--ink)}
 .vacio{grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-soft)}
 .vacio a{color:var(--ink);font-weight:600}
@@ -625,11 +626,22 @@ footer .redes .ic{width:19px;height:19px}
 .cajon.on{transform:none}
 .cajon h2{font-size:1.8rem}
 .items{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px}
-.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;background:#fff;border:1px solid var(--linea)}
+/* teléfonos bajos: con el resumen del descuento la lista quedaba muy chica; ahí se desliza todo el canasto */
+@media (max-height:760px){.cajon{overflow-y:auto;overflow-x:hidden} .cajon .items{flex:none;overflow:visible}}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:16px;background:#fff;border:1px solid var(--linea)}
 .item img{width:56px;height:56px;object-fit:contain;background:var(--lila-10);border-radius:12px;padding:4px}
 .item b{font-family:Neulis;display:block;font-size:.95rem}
 .item small{color:var(--ink-soft);font-size:.8rem}
 .item .q{font-family:Neulis;font-weight:700;font-size:.82rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-top:4px;padding:2px 0}
+/* descuentos en el canasto: precio de lista tachado, sello y resumen del ahorro */
+.item .pz{text-align:right;white-space:nowrap}
+.item .pz s{display:block;color:var(--ink-soft);font-size:.78rem;font-family:NeulisAlt,sans-serif;font-weight:400}
+.item .tag{display:inline-block;margin:4px 0 2px;padding:.2em .65em;border-radius:99px;background:linear-gradient(90deg,#e3f8ff,#efe9fd);font-family:Neulis;font-weight:800;font-size:.72rem;line-height:1.3;color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+@media (max-width:380px){.item .tag{font-size:.64rem;padding:.25em .6em} .item .tag.of{white-space:normal;border-radius:10px} .cajon{padding:22px 18px} .item{grid-template-columns:44px minmax(0,1fr) auto;gap:10px} .item img{width:44px;height:44px} .resumen{font-size:.86rem;gap:4px;margin-bottom:10px} .ahorro-banda{font-size:.82rem;padding:.5em .8em;margin-top:10px}}
+.resumen{display:grid;gap:6px;font-size:.92rem;color:var(--ink-soft);margin-bottom:12px}
+.resumen div{display:flex;justify-content:space-between;gap:12px}
+.resumen .ah{color:#1789b8;font-family:Neulis;font-weight:800}
+.ahorro-banda{margin:12px 0 0;padding:.6em .9em;border-radius:14px;background:linear-gradient(90deg,#e3f8ff,#efe9fd);font-family:Neulis;font-weight:800;font-size:.9rem;line-height:1.35;color:var(--ink);text-align:center}
 .total{display:flex;justify-content:space-between;font-family:Neulis;font-weight:800;font-size:1.25rem;border-top:1px dashed var(--ink);padding-top:16px}
 .cajon .ayuda{font-size:.8rem;color:var(--ink-soft);text-align:center}
 body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios #pedWa,body.cargando-precios #pedIg{opacity:.55;pointer-events:none;cursor:progress}
@@ -1063,7 +1075,9 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   <h2 id="t-ped">Tu pedido</h2>
   <div class="items" id="items"></div>
   <div id="pedAcciones">
+    <div class="resumen" id="pedResumen" hidden><div><span>Subtotal (precio normal)</span><span id="pedSub"></span></div><div class="ah"><span>Descuento</span><span id="pedDcto"></span></div></div>
     <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <p class="ahorro-banda" id="pedAhorro" hidden></p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
       <a class="btn btn-wa" id="pedWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
       <button class="btn btn-ig" id="pedIg" type="button"><svg class="ic"><use href="#i-ig"/></svg>Enviar tu pedido al Instagram</button>
@@ -1709,6 +1723,10 @@ function respaldoFoto(e){
   if (k > 0 && k < lista.length) im.src = lista[k]; else im.style.visibility = "hidden";
 }
 document.addEventListener("error", respaldoFoto, true);
+/* precio sin descuento de cada ítem del pedido (para mostrar el ahorro) y su sello */
+const listaDe = it => it.of ? (it.normal || it.precio) : it.pl ? (plId(it.pl).precio + (it.perso ? PERSO : 0)) * it.q : tramos(byId(it.id), it.v, it.c)[it.t][2];
+const selloDe = it => { const l = listaDe(it), f = precioDe(it); if (f >= l) return "";
+  return it.of ? `-${Math.round((1 - f / l) * 100)}% · Oferta especial` : `${etqDcto(it.pl ? plId(it.pl) : byId(it.id))} dscto`; };
 function pintarPedido(){
   $("#cuenta").textContent = pedido.length;
   $("#items").innerHTML = pedido.length ? pedido.map((it, i) => {
@@ -1717,9 +1735,13 @@ function pintarPedido(){
     else if (it.pl){ const a = plId(it.pl); foto = plTapa(a, it.k, true); nom = a.n; det = `${it.q} un.${a.portadas.length > 1 ? " · " + esc(a.portadas[it.k].nom) : ""}${it.perso ? " · personalizada" : ""}`; }
     else { const p = byId(it.id), [u] = tramos(p, it.v, it.c)[it.t]; foto = fotoPedido(p); nom = p.n;
       det = `${u} un.${p.vars.length > 1 ? " · " + esc(p.vars[it.v].v) : ""}${p.cols.length ? " · " + p.cols[it.c].nom : ""}${it.acab ? " · " + it.acab : ""}`; }
-    return `<div class="item"><img src="${foto}" alt="" loading="lazy"${it.pl || it.of ? "" : ` data-id="${it.id}"`}><div><b>${esc(nom)}</b><small>${det}</small><br><button class="q" type="button" data-q="${i}">Quitar</button></div><b>${clp(precioDe(it))}</b></div>`;
+    return `<div class="item"><img src="${foto}" alt="" loading="lazy"${it.pl || it.of ? "" : ` data-id="${it.id}"`}><div><b>${esc(nom)}</b>${selloDe(it) ? `<span class="tag${it.of ? " of" : ""}">${selloDe(it)}</span><br>` : ""}<small>${det}</small><br><button class="q" type="button" data-q="${i}">Quitar</button></div>${selloDe(it) ? `<b class="pz"><s>${clp(listaDe(it))}</s>${clp(precioDe(it))}</b>` : `<b>${clp(precioDe(it))}</b>`}</div>`;
   }).join("") : `<p style="color:var(--ink-soft)">Tu pedido está vacío. Elige un producto del catálogo y agrégalo aquí.</p>`;
-  $("#total").textContent = clp(pedido.reduce((s, it) => s + precioDe(it), 0));
+  const total = pedido.reduce((s, it) => s + precioDe(it), 0), sub = pedido.reduce((s, it) => s + Math.max(listaDe(it), precioDe(it)), 0);
+  $("#total").textContent = clp(total);
+  $("#pedResumen").hidden = $("#pedAhorro").hidden = sub <= total;
+  $("#pedSub").textContent = clp(sub); $("#pedDcto").textContent = "−" + clp(sub - total);
+  $("#pedAhorro").textContent = `Estás ahorrando ${clp(sub - total)} en este pedido`;
   $("#pedWa").href = waLink(textoPedido());
   $("#pedAcciones").hidden = !pedido.length;
 }
