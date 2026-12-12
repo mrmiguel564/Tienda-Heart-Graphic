@@ -75,7 +75,7 @@ const AGENDAS = [
     paginas: ATREVETE_PLIEGOS.flatMap(t => [t, t]) },
   { id: "mi-planner", nombre: "Mi Planner", precio: 11990, interiorPorPortada: true, formato: A5_100,
     desc: "Planner con datos personales, calendario, semana a la vista y hábitos. Elige entre 3 diseños.",
-    portadas: [1, 2, 3].map(n => ({ nom: "Diseño " + n, retiro: true })),
+    portadas: portadasN(3),
     paginas: [D, CAL(2026), par(MENS, 5), pg(7, "Mis hábitos"), par(SEM, 3), pg(8, NOTAS)] },
   { id: "brilla", nombre: "Planner Brilla", precio: 11990, interiorPorPortada: true, formato: A5_100,
     desc: "Planner con calendarios 2026-2027, planificación mensual, gastos, hábitos y semana a la vista. Elige entre 2 portadas.",
@@ -95,12 +95,12 @@ const AGENDAS = [
       "Semana de pruebas", DIA, PSEM] },
   { id: "diario", nombre: "Planner Diario", precio: 11990, interiorPorPortada: true, formato: A5_100,
     desc: "Un día por página para planificar con calma, con cumpleaños, hábitos y mes a mes. Elige entre 3 diseños.",
-    portadas: [1, 2, 3].map(n => ({ nom: "Diseño " + n, retiro: true })),
+    portadas: portadasN(3),
     paginas: [D, pg(3, "Cumpleaños importantes"), "Cumpleaños importantes", "Cumpleaños importantes", pg(7, "Números de teléfono"),
       par(MENS, 8), pg(6, "Hábitos"), pg(2, DIA)] },
-  { id: "diario-arriba", nombre: "Planner Diario · Anillado arriba", precio: 7990, lomo: "arriba", interiorPorPortada: true, formato: A5_70,
+  { id: "diario-arriba", hd: true, nombre: "Planner Diario · Anillado arriba", precio: 7990, lomo: "arriba", interiorPorPortada: true, formato: A5_70,
     desc: "Un día por página, con el anillado arriba. Elige entre 5 diseños.",
-    portadas: [1, 2, 3, 4, 5].map(n => ({ nom: "Diseño " + n, retiro: true })), paginas: [DIA], repetir: 4 },
+    portadas: portadasN(5), paginas: [DIA], repetir: 4 },
   { id: "semanal-diario", nombre: "Planner Semanal Diario", precio: 11990, interiorPorPortada: true, formato: A5_100,
     desc: "Planificación semanal y diaria con calendario. Elige entre 2 diseños.",
     portadas: [
@@ -147,7 +147,16 @@ const AGENDAS = [
     /* cada sección es un pliego, su portadilla a la izquierda y el registro a la derecha */
     paginas: ["Datos de la mascota", par("Vacunación"), par("Desparasitación"), par("Observaciones"), par("Otros controles"),
       par("Aseo de la mascota")] },
-  { id: "recetas", nombre: "Agenda Mis Recetas", precio: 7990, tema: true, lomo: "arriba", interiorPorPortada: true, formato: A5_70,
+  /* Agenda veterinaria para la clínica (A5 vertical, anillado al costado 5 + 5). Hojas de muestra en el orden del PDF:
+     datos de la clínica (pág. 1), calendarios 2027 y 2028, feriados (pág. 4), horario, servicios, contactos,
+     planificación mensual (pliego) y luego citas, exámenes y notas */
+  { id: "vet-citas", nombre: "Agenda Veterinaria · Citas y Exámenes", precio: 12990, tema: true, interiorPorPortada: true, formato: A5_100,
+    desc: "Agenda para la clínica veterinaria: calendarios con feriados, horario de atención, servicios, contactos, planificación mensual, registro de citas y seguimiento de exámenes. Elige entre 3 colores.",
+    portadas: [{ nom: "Crema", color: "#f6ece0", retiro: true }, { nom: "Lila", color: "#efedfa", retiro: true },
+      { nom: "Gris", color: "#ebebeb", retiro: true }],
+    paginas: ["Datos de la clínica", CAL(2027), CAL(2028), "Feriados en Chile", "Horario de atención", "Servicios y valores",
+      "Contactos importantes", par(MENS), pg(10, "Citas"), pg(11, "Exámenes"), pg(10, "Citas"), pg(11, "Exámenes"), pg(12, NOTAS)] },
+  { id: "recetas", hd: true, nombre: "Agenda Mis Recetas", precio: 7990, tema: true, lomo: "arriba", interiorPorPortada: true, formato: A5_70,
     desc: "Recetario para guardar tus recetas favoritas: ingredientes, tiempo, porciones y preparación. Elige entre 4 portadas.",
     portadas: [{ nom: "Girasoles", retiro: true }, { nom: "Mármol azul", retiro: true }, { nom: "Rosa", retiro: true },
       { nom: "Favoritas", retiro: true }],
@@ -155,27 +164,29 @@ const AGENDAS = [
   /* ---- anillado arriba ---- */
   /* Mini Planner Semanal: 5 portadas y 3 juegos de hojas (1 celeste y rosa, 2 lila, 3 rosa).
      TODO: confirmar qué juego de hojas va con cada portada (interior = número de juego) */
-  { id: "mini-semanal", nombre: "Mini Planner Semanal", precio: 5990, tam: "A6", lomo: "arriba", ratio: 1.41, interiorPorPortada: true,
+  { id: "mini-semanal", hd: true, nombre: "Mini Planner Semanal", precio: 5990, tam: "A6", lomo: "arriba", ratio: 1.41, interiorPorPortada: true,
     formato: "Tamaño A6 horizontal (14,8 × 10,5 cm) · anillado", desc: "Planner semanal de bolsillo con planificación mensual. Elige entre 5 portadas.",
     portadas: [{ nom: "Tú puedes", retiro: true, interior: 1 },
       { nom: "Sigue tus sueños", retiro: true, interior: 3 }, { nom: "Un día a la vez", retiro: true, interior: 2 },
       { nom: "Yo soy capaz", retiro: true, interior: 3 }, { nom: "Si puedes creerlo", retiro: true, interior: 2 }],
     paginas: [D, pg(9, MENS), pg(7, PSEM), PSEM, pg(6, "Hojas de puntos")] },
-  { id: "mis-pedidos", nombre: "Agenda Mis Pedidos", precio: 5990, tema: true, tam: "A6", lomo: "arriba", ratio: 1.41, interiorPorPortada: true,
+  { id: "mis-pedidos", hd: true, nombre: "Agenda Mis Pedidos", precio: 5990, tema: true, tam: "A6", lomo: "arriba", ratio: 1.41, interiorPorPortada: true,
     formato: "Tamaño A6 horizontal (14,8 × 10,5 cm) · anillado", desc: "Para emprendedoras: registra cada pedido con cliente, productos, pago y entrega. Elige entre 2 portadas.",
     portadas: [{ nom: "Rosado", retiro: true }, { nom: "Verde", retiro: true }],
     paginas: [D, pg(4, "Registro de pedido"), pg(4, "Registro de pedido"), pg(4, "Registro de pedido")] },
-  { id: "mini-escritorio", nombre: "Mini Planner de Escritorio", precio: 6990, tam: "A6", lomo: "arriba", ratio: 1.41, interiorPorPortada: true,
+  { id: "mini-escritorio", hd: true, nombre: "Mini Planner de Escritorio", precio: 6990, tam: "A6", lomo: "arriba", ratio: 1.41, interiorPorPortada: true,
     formato: "Tamaño A6 horizontal (14,8 × 10,5 cm) · anillado", desc: "“Pequeños planes, grandes logros”: pendientes del día y calendario. Elige entre 3 diseños.",
     portadas: [{ nom: "Celeste", color: "#cfe0f3" }, { nom: "Rosa y morado", color: "#f6cfe0" }, { nom: "Verde", color: "#d7ebc6" }],
     paginas: [D, pg(3, CAL(2026)), "Pendientes de hoy", pg(4, "Pendientes de hoy"), pg(4, "Pendientes de hoy")] },
   /* Planner Semanal apaisado, anillado arriba: cada portada trae su propio interior
      (pagina-K-01 = tiro: planificación semanal, pagina-K-02 = retiro: hábitos) */
-  { id: "semanal", nombre: "Planner Semanal", precio: PRECIOS.semanal, lomo: "arriba", ratio: 1.42, interiorPorPortada: true,
+  { id: "semanal", hd: true, nombre: "Planner Semanal", precio: PRECIOS.semanal, lomo: "arriba", ratio: 1.42, interiorPorPortada: true,
     desc: "Organiza tu semana a la vista. Elige entre 11 diseños: cada uno con su interior a juego.",
     formato: "Tamaño A5 horizontal (21 × 14,8 cm) · 70 hojas de 106 g · anillado metálico blanco",
     portadas: portadasN(11), paginas: ["Planificación semanal", "Hábitos y objetivos"], repetir: 3 }
 ];
+/* hd: true = sus imágenes están en alta resolución para el visor en PC; la carpeta med/ guarda la
+   versión mediana de las portadas y primeras hojas, que usan las tarjetas, la búsqueda y las miniaturas */
 /* número de archivo de cada portada: no cambia aunque la planilla oculte o agregue portadas */
 AGENDAS.forEach(a => a.portadas.forEach((p, k) => { p.num = p.num || k + 1; }));
 /* ruta de cada imagen de una agenda (k = portada elegida, para los interiores por portada).
