@@ -100,11 +100,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .indice .vacio{padding:18px 10px;color:var(--ink-soft);font-size:.9rem}
 
 /* ================= HERO: el logo, el lema y los envíos a todo Chile ================= */
-.hero{min-height:min(86svh,820px);display:grid;place-items:center;padding:110px var(--gutter) 64px;text-align:center;
-  background:radial-gradient(60vw 50vh at 15% 25%,rgba(108,218,244,.22),transparent 70%),
-             radial-gradient(55vw 50vh at 85% 75%,rgba(205,185,249,.32),transparent 70%),var(--papel)}
-.hero-in{position:relative;display:flex;flex-direction:column;align-items:center}
-.hero{overflow:hidden}
+.hero{position:relative;padding:clamp(96px,11vh,118px) var(--gutter) 34px;margin-bottom:-22px;overflow:hidden;
+  background:linear-gradient(transparent 60%,#fff 97%),radial-gradient(60vw 420px at 14% 15%,rgba(108,218,244,.24),transparent 72%),
+             radial-gradient(55vw 420px at 86% 55%,rgba(205,185,249,.34),transparent 72%),#fff}
+.hero-in{display:flex;flex-direction:column;align-items:center}
+.logo-caja{position:relative;text-align:center}
 /* brillitos sutiles (como los ✦ de la web) solo alrededor del logo y del contacto */
 .brillo{position:absolute;width:var(--t);height:var(--t);fill:currentColor;pointer-events:none;opacity:.22;animation:titila 7s ease-in-out infinite var(--d)}
 @keyframes titila{0%,100%{opacity:.22}50%{opacity:.55}}
@@ -112,20 +112,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo-hero ~ .brillo{animation:brilloEntra .9s var(--ease) both calc(.55s + var(--d) * .3),titila 7s ease-in-out infinite calc(1.5s + var(--d))}
 @keyframes brilloEntra{from{scale:0;rotate:-90deg;opacity:0}to{scale:1;rotate:0deg;opacity:.55}}
 @media (prefers-reduced-motion:reduce){.brillo,.logo-hero ~ .brillo{animation:none;opacity:.4}}
-.logo-hero{width:min(560px,80vw)}
+.logo-hero{width:min(560px,80vw);margin:0 auto}
 .logo-hero img{width:100%;height:auto}
-.lema{font-weight:200;letter-spacing:.42em;margin-left:.42em;font-size:clamp(1rem,2.2vw,1.6rem);margin-top:clamp(10px,1.6vw,18px)}
-/* envíos: pastilla destacada con un camión que entra y se detiene */
-.envios{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(30px,4.5vw,48px);padding:9px 24px 9px 9px;border-radius:999px;background:#fff;
-  border:1.5px solid var(--ink);box-shadow:0 18px 34px -24px rgba(63,60,102,.7);text-align:left}
-.envios .camion{width:46px;height:46px;border-radius:50%;background:var(--celeste);display:grid;place-items:center;flex:none;overflow:hidden}
-.envios .camion svg{width:26px;height:26px;animation:llega 1.1s var(--ease) both .9s}
-@keyframes llega{from{transform:translateX(-46px)}}
-.envios b{display:block;font-family:Neulis;font-weight:800;font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.2}
-.envios small{display:block;font-size:.84rem;color:var(--ink-soft)}
-@media (max-width:820px){.hero{min-height:0;padding:128px 18px 70px}.logo-hero{width:min(340px,82vw)}
-  .lema{letter-spacing:.24em;margin-left:.24em;font-size:1.05rem}.envios{padding-right:18px}}
+.lema{font-weight:200;letter-spacing:.42em;margin:clamp(8px,1.2vw,14px) 0 0 .42em;font-size:clamp(1rem,2.2vw,1.6rem)}
+/* envíos: pastilla con el camión de la destacada "Envíos" de Instagram */
+.envios{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(18px,2.2vw,28px);padding:9px 24px 9px 18px;border-radius:999px;background:#fff;
+  border:1.5px solid var(--linea);box-shadow:0 18px 34px -24px rgba(63,60,102,.5);text-align:left}
+.envios .camion{flex:0 0 62px;width:62px;height:42px}
+.envios .camion svg{display:block;width:100%;height:100%}
+.envios b{display:block;font-family:Neulis;font-weight:800;font-size:1rem;line-height:1.2}
+.envios small{display:block;font-size:.86rem;line-height:1.35;margin-top:2px}
+.envios small strong{font-family:Neulis;font-weight:700}
+@media (max-width:820px){.hero{padding:104px 18px 30px}.logo-hero{width:min(340px,82vw)}.lema{letter-spacing:.24em;margin-left:.24em;font-size:1.05rem}}
+@media (max-width:420px){.envios{padding:8px 20px 8px 14px;gap:11px}.envios .camion{flex-basis:52px;width:52px;height:36px}.envios b{font-size:.94rem}.envios small{font-size:.8rem}}
 
+@media (max-width:350px){.envios{padding:7px 16px 7px 12px;gap:9px}.envios small{font-size:.75rem}}
 /* entrada simple: el logo aparece nítido desde abajo; luego el lema y los envíos */
 .entra{animation:entra .9s var(--ease) both}
 @keyframes entra{from{opacity:0;transform:translateY(16px)}}
@@ -134,36 +135,109 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lema.entra{animation-delay:.5s}.envios.entra{animation-delay:.7s}
 
 /* ================= CONSULTA ================= */
-.consulta{background:var(--ink);color:#fff;padding:clamp(80px,10vw,120px) 0 clamp(60px,8vw,90px);overflow:hidden}
-.consulta-cab{padding:0 var(--gutter);max-width:1280px;margin:0 auto clamp(40px,6vw,64px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-/* solo "BUENA IMPRESIÓN" en mayúsculas, en su propia línea y con aire para que la tilde no choque con la línea de arriba */
-.consulta h2{font-size:clamp(2.3rem,5.2vw,4.4rem);font-weight:900;line-height:1.1}
-.consulta h2 em{display:block;margin-top:.12em;text-transform:uppercase;font-size:.9em;letter-spacing:.01em}
-.consulta h2 em{font-style:normal;background:linear-gradient(90deg,var(--celeste),var(--lila));-webkit-background-clip:text;background-clip:text;color:transparent}
-.consulta-txt{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.45;color:#fff}
-.consulta-txt b{font-family:Neulis;font-weight:700;color:var(--celeste)}
-.profes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.profes span{padding:.5em 1.1em;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);font-family:Neulis;font-weight:700;font-size:clamp(.9rem,1.2vw,1.02rem);transition:background .5s,color .5s,border-color .5s}
-.profes span.on{background:var(--celeste);color:var(--ink);border-color:var(--celeste)}
-@media (max-width:820px){.consulta-cab{grid-template-columns:1fr}}
+.consulta{position:relative;background:linear-gradient(transparent,#fff 22px);padding:clamp(18px,2.2vw,30px) 0 clamp(52px,6vw,80px);overflow:hidden}
+.consulta h2{font-size:clamp(1.500rem,2.500vw,2.300rem);font-weight:900;line-height:1.15;text-wrap:balance}
+.consulta h2 em{font-style:normal;text-transform:uppercase;font-size:.93em;letter-spacing:.01em;background:linear-gradient(90deg,var(--celeste-deep),var(--lila-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:720px){.consulta h2{font-size:min(4.450vw,2rem);white-space:nowrap}}
+/* cierre bajo la portada: qué incluye y para quiénes */
+.consulta-pie{padding:0 var(--gutter);margin-top:clamp(20px,2.500vw,32px);text-align:center}
+.consulta-txt{font-size:clamp(1.02rem,1.300vw,1.150rem);line-height:1.45;max-width:46em;margin:.55em auto 0;text-wrap:balance}
+.consulta-txt b{font-family:Neulis;font-weight:700}
+/* siempre en dos líneas: productos arriba y diseño gratis abajo */
+.consulta-txt .l2{display:block}
+@media (max-width:720px){.consulta-txt{font-size:min(3.900vw,1.150rem);white-space:nowrap}.consulta-txt .mas{display:none}}
+.profes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.profes span{padding:.45em 1em;border-radius:999px;border:1.500px solid var(--linea);font-family:Neulis;font-weight:700;font-size:clamp(.88rem,1.1vw,.98rem);transition:background .5s,border-color .5s}
+.profes span.on{background:var(--celeste);border-color:var(--celeste)}
 
-/* cinta de productos que avanza sola */
-.cinta{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.cinta-track{display:flex;width:max-content;animation:desliza 55s linear infinite;padding:6px 0 10px}
-.cinta:hover .cinta-track,.cinta.pausa .cinta-track{animation-play-state:paused}
-@keyframes desliza{to{transform:translateX(-50%)}}
-.panel{flex:none;width:clamp(200px,21vw,250px);margin-right:clamp(14px,1.6vw,22px);border-radius:22px;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;
-  background:#fff;text-align:left;cursor:pointer;transition:transform .5s var(--ease)}
-.panel:hover{transform:translateY(-5px)}
-.panel .foto{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
-.panel:nth-child(odd) .foto{background:color-mix(in srgb,var(--celeste) 52%,#fff)}.panel:nth-child(even) .foto{background:color-mix(in srgb,var(--lila) 55%,#fff)}
-.panel .foto img{width:80%;height:84%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(63,60,102,.28));transition:transform .7s var(--ease)}
-.panel:hover .foto img{transform:scale(1.06)}
-.panel .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.panel h3{font-size:1.02rem}
-.panel .desde{margin-top:auto;padding-top:6px;font-size:.82rem;color:var(--ink-soft)}
-.panel .desde b{font-family:Neulis;font-weight:800;font-size:1rem;color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.cinta{overflow-x:auto}.cinta-track{animation:none}}
+/* portada rotativa: cada lámina (foto + texto) se desliza completa. Las láminas se definen en PORTADA, más abajo */
+.portada{position:relative}
+.po-pista{display:grid;overflow:hidden;container-type:inline-size;touch-action:pan-y}
+.po-lam{grid-area:1/1;position:relative;visibility:hidden;transform:translateX(100%);background:#fff}
+.po-pista.lista .po-lam{transition:transform 1s var(--ease),visibility 0s 1s}
+.po-lam[hidden],.po-nav [hidden]{display:none!important}
+.po-lam.izq{transform:translateX(-100%)}
+.po-lam.act{transform:none;visibility:visible}
+.po-pista.lista .po-lam.act{transition:transform 1s var(--ease)}
+.po-pista .po-lam.ya{transition:none}
+.po-lam picture{display:block}
+.po-lam picture img{-webkit-mask:linear-gradient(transparent,#000 6%);mask:linear-gradient(transparent,#000 6%);width:100%;height:auto;aspect-ratio:2000/833;max-height:860px;object-fit:cover;object-position:right center;user-select:none}
+.po-txt{position:absolute;inset:0 auto 0 max(var(--gutter),min(calc((100% - 1280px) / 2 + var(--gutter)),8.500cqw));width:30.500cqw;max-width:586px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.po-txt h3{font-weight:900;font-size:clamp(2.2rem,4.5cqw,4.6rem);line-height:1.02;text-wrap:balance}
+.po-arr p{text-wrap:balance;font-size:clamp(1.1rem,1.65cqw,1.6rem);line-height:1.35;margin-top:.7em;max-width:24em}
+/* iconos, botón y precio parten todos en el mismo borde izquierdo que el título */
+.po-abj{width:100%}
+.po-det{list-style:none;display:flex;justify-content:flex-start;margin:clamp(18px,2.300cqw,36px) 0;width:100%}
+.po-det li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px clamp(10px,1.300cqw,22px);text-align:center;white-space:nowrap;font-weight:600;font-size:clamp(.88rem,1.080cqw,1.050rem);line-height:1.25}
+.po-det li:first-child{padding-left:0}.po-det li:last-child{padding-right:0}
+.po-det li+li{border-left:1.500px solid rgba(63,60,102,.2)}
+.po-det span{display:grid;place-items:center;flex:none;width:clamp(50px,4.200cqw,64px);aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--celeste)}
+.po-det b{font-weight:inherit}
+.po-det svg{width:54%;height:54%;fill:none;stroke:var(--ink);stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
+/* botón principal: morado oscuro de la marca, sin sombra, con un destello que lo recorre cada tanto */
+.po-pide{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:1.100em;padding:.42em .42em .42em 1.400em;white-space:nowrap;border-radius:999px;
+  background:var(--ink);color:#fff;font-family:Neulis;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(.98rem,1.100cqw,1.120rem);text-align:left;transition:transform .35s var(--ease)}
+.po-pide i{display:grid;place-items:center;width:2.400em;height:2.400em;border-radius:50%;background:var(--celeste);color:var(--ink);flex:none;transition:transform .35s var(--ease)}
+.po-pide i svg{width:1.150em;height:1.150em}
+.po-pide::after{content:"";position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%);animation:destello 5s ease-in-out infinite 1.500s}
+@keyframes destello{0%,70%{transform:translateX(-130%)}100%{transform:translateX(420%)}}
+.po-pide:hover{transform:translateY(-3px)}
+.po-pide:hover i{transform:translateX(3px)}
+.po-desde{text-align:left;min-height:1.500em;margin-top:.8em;font-size:clamp(.98rem,1.150cqw,1.150rem)}
+.po-desde b{font-family:Neulis;font-weight:800;font-size:1.150em}
+.po-desde s.antes{display:inline;margin-right:5px}
+@media (prefers-reduced-motion:reduce){.po-pide::after{display:none}}
+/* tablet: texto a la izquierda y foto a la derecha */
+@media (max-width:1100px){
+  .po-lam{display:grid;grid-template-columns:45% 55%;align-items:stretch}
+  .po-lam picture{order:2;align-self:center}
+  /* la foto trae aire a ambos lados de los productos y sus bordes se funden con el fondo: nada se ve cortado */
+  .po-lam picture img{aspect-ratio:1524/1000;-webkit-mask:linear-gradient(90deg,transparent,#000 5%),linear-gradient(transparent,#000 5%,#000 94%,transparent);-webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,transparent,#000 5%) intersect,linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+  .po-txt{position:static;width:auto;max-width:none;padding:28px 24px 28px var(--gutter)}
+  .po-det li{padding:2px clamp(7px,1.200cqw,14px);font-size:clamp(.8rem,1.650cqw,.95rem)}
+}
+/* celular: la foto ocupa toda la lámina (versión vertical -cel) y el texto va encima, como en computador:
+   título sobre el muro, productos al centro e iconos y botón sobre la mesa. El espacio de los productos es fijo
+   (760 de 1080) y la foto sobra hacia arriba (650) y hacia abajo, así calza con cualquier largo de texto */
+@media (max-width:720px){
+  .po-lam{display:flex;flex-direction:column;background:linear-gradient(#fff 60%,#e6dccf 60%)}
+  .po-lam picture{order:2;align-self:auto;position:relative;aspect-ratio:1080/760}
+  .po-lam picture img{position:absolute;left:0;top:calc(-650 / 1080 * 100cqw);aspect-ratio:auto;max-height:none;-webkit-mask:none;mask:none}
+  .po-lam::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:140px;background:linear-gradient(#fff 25%,rgba(255,255,255,0));pointer-events:none}
+  .po-txt{display:contents}
+  .po-arr,.po-abj{position:relative;z-index:1;width:100%;text-align:center;padding:0 var(--gutter)}
+  .po-arr{order:1;padding-top:44px;padding-bottom:6px}.po-abj{order:3;flex:1;padding-top:10px;padding-bottom:32px}
+  .po-txt h3{font-size:min(8cqw,3.200rem);white-space:nowrap}
+  .po-arr p{margin:.35em auto 0}
+  .po-det{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+  .po-det li,.po-det li:first-child,.po-det li:last-child{font-size:.86rem;padding:0 6px;gap:8px;white-space:normal;text-wrap:balance}
+  .po-det br{display:none}
+  .po-det span{width:50px}
+  /* precio a la izquierda y botón corto a la derecha; sin precio (lámina de varios), el botón va al centro */
+  .po-abj{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:flex-start;column-gap:16px}
+  .po-desde{order:1;margin:0;text-align:left;font-size:.88rem;line-height:1.25}
+  .po-desde b{display:block;font-size:1.450rem;line-height:1.150}
+  .po-pide{order:2;width:auto;font-size:.95rem;gap:.7em;padding:.4em .4em .4em 1.250em}
+  .po-desde,.po-pide{white-space:nowrap}
+  .po-desde:empty{display:none}
+}
+@media (max-width:365px){.po-det li,.po-det li:first-child,.po-det li:last-child{font-size:.78rem;padding:0 3px}.po-abj{column-gap:12px}.po-desde{font-size:.76rem}.po-desde b{font-size:1.250rem}.po-pide{font-size:.84rem;gap:.6em;padding-left:1.100em;letter-spacing:.03em}}
+/* avance: una barrita por lámina (se llena mientras se muestra) y el botón de pausa */
+.po-nav{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:14px}
+.po-nav button{height:44px;padding:0 5px;display:grid;place-items:center}
+.po-nav .po-ir i{display:block;width:32px;height:7px;border-radius:7px;background:var(--linea);overflow:hidden;transition:width .5s var(--ease)}
+.po-nav .po-ir i::after{content:"";display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--celeste-deep),var(--lila-deep));transform:scaleX(0);transform-origin:left}
+.po-nav [aria-current=true] i{width:96px;background:rgba(205,185,249,.45)}
+@media (max-width:720px){.po-nav{margin-top:0;gap:0}.po-nav .po-ir i{width:22px}.po-nav [aria-current=true] i{width:72px}}
+.po-nav [aria-current=true] i::after{animation:po-llena 5s linear both}
+@keyframes po-llena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.po-nav .po-pausa{width:44px;color:var(--ink-soft)}
+.po-pausa svg{width:18px;height:18px;fill:currentColor}
+.po-pausa .play,.portada.quieta .po-pausa .pau{display:none}.portada.quieta .po-pausa .play{display:block}
+.portada.quieta .po-ir i::after,.portada.fuera .po-ir i::after,.po-pista:has(:focus-visible) ~ .po-nav .po-ir i::after,body:has(#velo.on) .po-ir i::after{animation-play-state:paused!important}
+@media (hover:hover){.po-pista:hover ~ .po-nav .po-ir i::after{animation-play-state:paused!important}}
+.portada.manual .po-pausa{display:none}.portada.manual [aria-current=true] i::after{animation:none;transform:none}
 
 /* ================= CATÁLOGO / PLANNERS ================= */
 .seccion{padding:clamp(80px,11vw,140px) var(--gutter)}
@@ -223,8 +297,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* descuentos: precio de lista tachado, suave, sobre el precio nuevo; sello -N% en tinta sobre la foto */
 s.antes{display:block;font-family:NeulisAlt;font-weight:400;font-size:.78em;color:var(--ink-soft);text-decoration-thickness:1.5px;text-decoration-color:var(--lila-deep)}
 .escala .t s.antes,.paso-cant s.antes{display:inline;margin-right:6px}
-.panel .desde s.antes{display:inline;margin-right:4px}
-.tarjeta,.panel{position:relative}
+.tarjeta{position:relative}
 .sello-dcto{position:absolute;top:14px;left:14px;z-index:3;background:var(--ink);color:#fff;font-family:Neulis;font-weight:800;font-size:1.08rem;padding:8px 15px;border-radius:999px;box-shadow:0 4px 14px rgba(63,60,102,.25)}
 @media (max-width:560px){.sello-dcto{font-size:.95rem;padding:7px 13px;top:12px;left:12px}}
 .sello-dcto.en-ficha{position:static;display:inline-block;margin-bottom:10px;font-size:.78rem;box-shadow:none;background:var(--lila);color:var(--ink)}
@@ -658,6 +731,8 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
 .grilla .tarjeta.revela .fila,.grilla .tarjeta.revela .sello-dcto{opacity:0;translate:0 10px;transition:opacity .7s var(--ease) .3s,translate .8s var(--ease) .3s}
 .grilla .tarjeta.revela.in .lamina{clip-path:inset(0 round 22px);opacity:1}
 .grilla .tarjeta.revela.in .lamina>img{translate:none;scale:none}
+.grilla .tarjeta.revela .lamina>:not(img){translate:0 22px;scale:.96;transition:translate 1s var(--ease) .15s,scale 1s var(--ease) .15s}
+.grilla .tarjeta.revela.in .lamina>:not(img){translate:none;scale:none}
 .grilla .tarjeta.revela.in .fila,.grilla .tarjeta.revela.in .sello-dcto{opacity:1;translate:none}
 /* 3) PC: la foto grande aparece suave cuando la ficha ya llegó */
 .ficha .grande.suave>img{transition:opacity .6s var(--ease) .3s,translate .8s var(--ease) .3s,scale .8s var(--ease) .3s,transform .5s var(--ease)}
@@ -672,6 +747,9 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
 @keyframes punto{50%{opacity:.25}}
 .ofertas-grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:clamp(20px,2.6vw,32px)}
 .oferta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--linea);box-shadow:0 24px 50px -36px rgba(63,60,102,.55)}
+.vista-sale{opacity:0;translate:0 -10px;pointer-events:none;transition:opacity .28s ease,translate .28s ease}
+.vista-llega{animation:vista-llega .8s var(--ease) both}
+@keyframes vista-llega{from{opacity:0;translate:0 26px}}
 .oferta.revela{opacity:0;translate:0 24px;transition:opacity .7s var(--ease),translate .8s var(--ease)}
 .oferta.revela.in{opacity:1;translate:none}
 /* las fotos de los productos del pack, fusionadas en una sola lámina */
@@ -746,6 +824,10 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
 .items.entra .item:nth-child(2){animation-delay:.06s}.items.entra .item:nth-child(3){animation-delay:.12s}.items.entra .item:nth-child(n+4){animation-delay:.18s}
 @keyframes entraItem{from{opacity:0;translate:16px 0}}
 
+/* los paneles cerrados quedan invisibles: si no, al cambiar el ancho de la ventana cruzaban la página un instante y la tapaban */
+.ficha,.cajon,.politicas{visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+.ficha.on,.cajon.on,.politicas.on{visibility:visible;transition:transform .6s var(--ease)}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
@@ -781,24 +863,27 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
 <header class="hero" id="inicio">
   <div class="hero-in">
     <h1 class="sr">Heart Graphic, diseños personalizados</h1>
-    <div class="logo-hero"><img src="assets/logos/logo_recorte.svg" alt=""></div>
-    <svg class="brillo" style="left:-9%;top:4%;--t:18px;--d:0s;color:var(--celeste-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:-3%;top:62%;--t:11px;--d:1.6s;color:var(--lila-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:9%;top:-14%;--t:9px;--d:2.4s;color:var(--lila-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:76%;top:-10%;--t:15px;--d:0.8s;color:var(--celeste-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:103%;top:22%;--t:12px;--d:2s;color:var(--lila-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:97%;top:74%;--t:20px;--d:1.2s;color:var(--celeste-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:40%;top:98%;--t:8px;--d:2.8s;color:var(--celeste-deep)" aria-hidden="true"><use href="#i-brillo"/></svg>
-    <p class="lema entra" aria-hidden="true">Diseños personalizados</p>
-    <p class="envios entra"><span class="camion" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3f3c66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z"/><circle cx="6" cy="17" r="1.8" style="fill:var(--celeste)"/><circle cx="16.5" cy="17" r="1.8" style="fill:var(--celeste)"/></svg></span>
-      <span><b>Envíos a todo Chile</b><small>Desde $3.420</small></span></p>
+    <div class="logo-caja">
+      <div class="logo-hero"><img src="assets/logos/logo_recorte.svg" alt=""></div>
+      <svg class="brillo" style="left:-9%;top:4%;--t:18px;--d:0s;color:var(--celeste-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:-3%;top:62%;--t:11px;--d:1.6s;color:var(--lila-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:9%;top:-14%;--t:9px;--d:2.4s;color:var(--lila-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:76%;top:-10%;--t:15px;--d:0.8s;color:var(--celeste-deep)" aria-hidden="true"><use href="#i-brillo"/></svg><svg class="brillo" style="left:103%;top:22%;--t:12px;--d:2s;color:var(--lila-deep)" aria-hidden="true"><use href="#i-brillo"/></svg>
+      <p class="lema entra" aria-hidden="true">Diseños personalizados</p>
+    </div>
+    <p class="envios entra"><span class="camion" aria-hidden="true"><svg viewBox="0 0 384 262" width="78" height="53"><path fill="#a88ee0" d="M0 20A20 20 0 0 1 20 0h190a20 20 0 0 1 20 20v191H0z"/><path fill="#cdb9f9" d="M230 58h82q9 0 15 7l52 65q5 6 5 14v47a20 20 0 0 1-20 20H230z"/><path fill="#fff" d="M257 84h50l36 50h-86zM115 152C80 128 63 112 63 88a26 26 0 0 1 52-5 26 26 0 0 1 52 5c0 24-17 40-52 64z"/><g fill="#fff"><circle cx="86" cy="226" r="43"/><circle cx="297" cy="226" r="43"/></g><g fill="none" stroke="#3fc1e0" stroke-width="21"><circle cx="86" cy="226" r="24"/><circle cx="297" cy="226" r="24"/></g></svg></span>
+      <span><b>Envíos a todo Chile</b><small>Por <strong>Bluexpress</strong>, desde $3.420</small></span></p>
   </div>
 </header>
 
 <!-- ================= CONSULTA ================= -->
 <section class="consulta" id="consulta" aria-labelledby="t-consulta">
-  <div class="consulta-cab">
-    <h2 id="t-consulta">Tu consulta merece una <em>buena impresión</em></h2>
-    <div>
-      <p class="consulta-txt"><b>Recetarios, carnets, tarjetas, imanes y flyers</b> diseñados para tu consulta. Diseño gratis al agendar tu pedido.</p>
-      <div class="profes" id="profes"><span>Médicos</span><span>Dentistas</span><span>Veterinarias</span><span>Psicólogos</span><span>Ópticas</span><span>Kinesiólogos</span></div>
-    </div>
+  <div class="portada" id="portada" role="region" aria-roledescription="carrusel" aria-label="Productos destacados">
+    <div class="po-pista" id="poPista"></div>
+    <div class="po-nav" id="poNav"></div>
   </div>
-  <div class="cinta" id="cinta"><div class="cinta-track" id="pista"></div></div>
+  <div class="consulta-pie">
+    <h2 id="t-consulta">Tu consulta merece una <em>buena impresión</em></h2>
+    <p class="consulta-txt"><b>Recetarios, carnets, tarjetas, imanes y flyers</b> <span class="mas">diseñados para tu consulta.</span> <span class="l2">Diseño gratis al agendar tu pedido.</span></p>
+    <div class="profes" id="profes"><span>Médicos</span><span>Dentistas</span><span>Veterinarias</span><span>Psicólogos</span><span>Ópticas</span><span>Kinesiólogos</span></div>
+  </div>
 </section>
 
 <!-- ================= CATÁLOGO / PLANNERS ================= -->
@@ -1160,25 +1245,104 @@ function aviso(txt){ const a = $("#aviso"); a.textContent = txt;
   if (!a.classList.contains("on")) a.style.bottom = matchMedia("(max-width:820px)").matches && $("#ficha").classList.contains("on") ? "calc(92px + env(safe-area-inset-bottom))" : "";
   a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
 
-/* ---------- CONSULTA: cinta que avanza sola ---------- */
-/* productos de la cinta: los que tengan "si" en la columna "carrusel" de la planilla.
-   Si ninguno lo tiene (o la planilla no carga), se usa esta lista de respaldo. */
-const SALUD = [7, 6, 4, 5, 9, 13, 3];
-const panel = (p, clon) => { const d = desde(p); return `<button class="panel" type="button" data-id="${p.id}" ${clon ? 'aria-hidden="true" tabindex="-1"' : ""}>
-  <div class="foto"><img src="${img(p.fotos[0], 700)}" srcset="${srcset(p.fotos[0], [400, 700, 1000])}" sizes="250px" alt="" loading="lazy"></div>
-  <div class="info"><h3>${esc(p.n)}</h3><span class="desde">${d.u} unidades desde <b>${htmlPrecio(p, d.lista, d.total)}</b></span>${tieneDcto(p) ? `<span class="sello-dcto">${etqDcto(p)}</span>` : ""}</div></button>`; };
-/* la lista va dos veces para que el bucle no tenga salto (la segunda copia es solo visual) */
-/* cada mitad debe tener un número par de tarjetas para que el celeste/lila no salte al reiniciar */
-function pintarCinta(){
-  const marcados = PRODUCTOS.filter(p => p.cinta && p.fotos.length);
-  const salud = marcados.length ? marcados : SALUD.map(byId).filter(p => p && p.fotos.length);
-  const mitad = salud.length % 2 ? [...salud, ...salud] : salud;
-  $("#pista").innerHTML = mitad.map((p, i) => panel(p, i >= salud.length)).join("") + mitad.map(p => panel(p, true)).join("");
+/* ---------- CONSULTA: portada rotativa ----------
+   Para agregar una lámina, guardar en assets/portada/: <foto>.webp (2400 x 1000, lado izquierdo despejado),
+   <foto>-tablet.webp (1524 x 1000, el lado derecho con aire a ambos lados de los productos) y
+   <foto>-cel.webp (1296 x 2776: los productos entre los 780 y 1690 px de alto, con muro arriba y mesa abajo), y sumar un bloque a esta lista.
+   En det, la barra | marca dónde se parte el texto en dos líneas (en celular se acomoda solo).
+   Si se reemplaza una foto con el mismo nombre, subir el número de ?v= para que los navegadores carguen la nueva.
+   id = número del producto en la planilla: es la ficha con precios que abre "Pide el tuyo". Sin id, el botón baja al catálogo. */
+const PO_ICO = {
+  calidad: '<path d="M6.5 14.5h11V21h-11z"/><path d="M7 8.5V3h10v5.5M6.5 17.5H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.500"/><path d="M17 11.500h.01"/>',
+  lomo: '<path d="M5 3h14v4.500H5z"/><path d="M5 7.500V21h14V7.500M8.500 12h7M8.500 16h4.500"/>',
+  hojas: '<path d="m12 3 9 4.700-9 4.700-9-4.700z"/><path d="m3 12 9 4.700 9-4.700M3 16.300 12 21l9-4.700"/>',
+  papel: '<path d="M14.500 3v5H19z"/><path d="M14.500 3H6.500A1.500 1.500 0 0 0 5 4.500v15A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V8zM14.500 3v5H19M8.500 13h7M8.500 17h4.500"/>',
+  color: '<path d="M12 3s6.500 6.700 6.500 11.200a6.500 6.500 0 0 1-13 0C5.500 9.700 12 3 12 3z"/><path d="M9 14.500a3 3 0 0 0 3 3"/>',
+  tamanos: '<path d="M3 10.500h8V21H3z"/><path d="M7 7.500V3h14v18h-7"/>'
+};
+PO_ICO.marca = '<path d="M12 20.500s-7.500-4.600-9.300-9C1.300 8 3.300 4.500 6.900 4.500c2.200 0 4 1.200 5.100 3 1.100-1.800 2.900-3 5.100-3 3.600 0 5.600 3.500 4.200 7-1.800 4.400-9.300 9-9.300 9z"/>';
+PO_ICO.lapiz = '<path d="m4 20 1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500"/>';
+PO_ICO.etiqueta = '<path d="M3.500 12.200V5A1.500 1.500 0 0 1 5 3.500h7.200l8.300 8.300a1.500 1.500 0 0 1 0 2.100l-6.600 6.600a1.500 1.500 0 0 1-2.100 0zM8 8h.01"/>';
+PO_ICO.combo = '<path d="M4 8.500l8-4.500 8 4.500v7.500l-8 4.500-8-4.500zM4 8.500l8 4.500 8-4.500M12 13v7.500"/>';
+PO_ICO.reloj = '<path d="M12 3.500a8.500 8.500 0 1 1 0 17 8.500 8.500 0 0 1 0-17zM12 7.500V12l3 2"/>';
+PO_ICO.calendario = '<path d="M4 6.500A1.500 1.500 0 0 1 5.500 5h13A1.500 1.500 0 0 1 20 6.500v12a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500zM4 10h16M8.500 3v4M15.500 3v4M8.500 14h.01M12 14h.01M15.500 14h.01M8.500 17h.01M12 17h.01"/>';
+PO_ICO.folio = '<path d="M9.500 4 7.500 20M16.500 4l-2 16M4.500 9h16M3.500 15h16"/>';
+PO_ICO.prepicado = '<path d="M9 5H4.500A1.500 1.500 0 0 0 3 6.500v11A1.500 1.500 0 0 0 4.500 19H9M9 5h10.500A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500H9M13 10h5M13 14h5"/><path d="M9 5v14" stroke-dasharray="1.500 2.600"/>';
+const PORTADA = [
+  {foto:"recetarios", id:6, t:"Recetarios médicos", d:"Personalizados con tu logo y tus datos",
+   alt:"Tres recetarios veterinarios personalizados sobre un escritorio",
+   det:[["calidad", "Impresión de|alta calidad"], ["lomo", "Encolado|con lomo"], ["hojas", "100 hojas|por talonario"]]},
+  {foto:"carnets", id:7, t:"Carnets veterinarios", d:"Con tu logo y los colores de tu clínica",
+   alt:"Carnets veterinarios personalizados, cerrados y abiertos, sobre un escritorio",
+   det:[["papel", "Opalina lisa|250 gr"], ["color", "Impresión|full color"], ["tamanos", "Tamaños|mini y maxi"]]},
+  {foto:"mini-talonarios", id:20, t:"Mini talonarios", d:"Cada certificado, con su folio y su respaldo",
+   alt:"Mini talonarios de certificados veterinarios con folio y talón prepicado sobre un escritorio",
+   det:[["folio", "Foliados|uno a uno"], ["prepicado", "Con talón|prepicado"], ["papel", "Papel bond|106 gr"]]},
+  {foto:"imanes", id:14, t:"Imanes con calendario", d:"Tu clínica presente todo el año en el refrigerador",
+   alt:"Imanes con calendario 2027 de una clínica dental, una veterinaria y una óptica en un refrigerador",
+   det:[["calendario", "Calendario|2027"], ["color", "Impresión|full color"], ["tamanos", "En dos|tamaños"]]},
+  {foto:"variados", t:"Todo para tu consulta", d:"Credenciales, tarjetas, flyers, imanes y piochas", boton:"Ver valores",
+   alt:"Credenciales, tarjetas de presentación, flyers, imanes y piochas personalizados sobre un escritorio",
+   det:[["marca", "Con tu logo|y tus datos"], ["lapiz", "Diseño gratis|al agendar"], ["color", "Impresión|full color"]]},
+  /* esta lámina aparece sola cuando hay ofertas activas en la planilla, y desaparece cuando no hay ninguna */
+  {foto:"ofertas", ofertas:true, t:"Ofertas especiales", d:"Combos listos para tu consulta, a precio especial", boton:"Ver ofertas",
+   alt:"Caja de regalo con recetario, carnet, agendas, tarjetas, piochas e imán en oferta",
+   det:[["etiqueta", "Precio|especial"], ["combo", "Combos|listos"], ["reloj", "Por tiempo|limitado"]]}
+];
+/* precio de partida bajo el botón: sale de la planilla (columnas "cantidades" y "descuento") */
+function pintarDesde(){
+  document.querySelectorAll("[data-desde]").forEach(el => { const p = byId(el.dataset.desde), d = p && desde(p);
+    el.innerHTML = d ? `${d.u} ${d.u > 1 ? "unidades" : "unidad"} desde <b>${htmlPrecio(p, d.lista, d.total)}</b>` : ""; });
 }
-pintarCinta();
-const cinta = $("#cinta");
-cinta.addEventListener("focusin", () => cinta.classList.add("pausa"));
-cinta.addEventListener("focusout", () => cinta.classList.remove("pausa"));
+let portadaOfertas = () => {};
+(function iniciarPortada(){
+  const caja = $("#portada"), pista = $("#poPista"), nav = $("#poNav"), n = PORTADA.length;
+  pista.innerHTML = PORTADA.map((l, i) => `<article class="po-lam${i ? "" : " act"}"${i ? " inert" : ""}${l.ofertas ? " hidden" : ""}>
+    <picture><source media="(max-width:720px)" srcset="assets/portada/${l.foto}-cel.webp?v=2" width="1296" height="2776"><source media="(max-width:1100px)" srcset="assets/portada/${l.foto}-tablet.webp?v=2"><img src="assets/portada/${l.foto}.webp?v=2" alt="${esc(l.alt)}" width="2400" height="1000" draggable="false" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture>
+    <div class="po-txt"><div class="po-arr"><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p></div>
+      <div class="po-abj"><ul class="po-det">${l.det.map(([ic, x]) => `<li><span><svg viewBox="0 0 24 24" aria-hidden="true">${PO_ICO[ic]}</svg></span><b>${esc(x).replace("|", " <br>")}</b></li>`).join("")}</ul>
+      <button class="po-pide" type="button" data-pide="${l.id || ""}" data-ver="${l.ofertas ? "ofertas" : "catalogo"}" aria-label="${l.boton || "Pide el tuyo"}: ${esc(l.t)}">${l.boton || "Pide el tuyo"}<i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flecha"/></svg></i></button>
+      <p class="po-desde" ${l.ofertas ? "data-desde-of" : `data-desde="${l.id || ""}"`}></p></div></div></article>`).join("");
+  nav.innerHTML = PORTADA.map((l, i) => `<button class="po-ir" type="button" data-i="${i}" aria-label="Ver ${esc(l.t)}" aria-current="${!i}"${l.ofertas ? " hidden" : ""}><i></i></button>`).join("")
+    + `<button class="po-pausa" type="button" aria-label="Pausar"><svg class="pau" viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>`;
+  nav.hidden = n < 2; if (reduce) caja.classList.add("manual");
+  const lams = [...pista.children], bs = [...nav.querySelectorAll(".po-ir")]; let k = 0, x0 = null, y0 = 0, desliz = false;
+  requestAnimationFrame(() => pista.classList.add("lista")); pintarDesde();
+  function ir(i, dir){
+    i = (i + n) % n; dir = dir || (i > k ? 1 : -1);
+    while (lams[i].hidden && i !== k) i = (i + dir + n) % n;   /* se salta la de ofertas si no hay ninguna activa */
+    if (i === k) return;
+    const sale = lams[k], entra = lams[i]; k = i;
+    /* la que entra se ubica al lado que corresponde sin animarse, y luego las dos se deslizan juntas */
+    entra.classList.add("ya"); entra.classList.toggle("izq", dir < 0); void entra.offsetWidth; entra.classList.remove("ya");
+    sale.classList.toggle("izq", dir > 0); sale.classList.remove("act"); entra.classList.add("act"); entra.classList.remove("izq");
+    lams.forEach(l => l.inert = l !== entra);
+    bs.forEach((b, j) => b.setAttribute("aria-current", j === k));
+  }
+  nav.addEventListener("animationend", () => ir(k + 1, 1));
+  nav.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.i) return ir(+b.dataset.i);
+    b.setAttribute("aria-label", caja.classList.toggle("quieta") ? "Reanudar" : "Pausar"); };
+  pista.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; desliz = false; });
+  addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (n > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - y0)){ desliz = true; setTimeout(() => desliz = false, 60); ir(k + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
+  addEventListener("pointercancel", () => x0 = null);
+  pista.addEventListener("click", e => { const b = e.target.closest("[data-pide]"); if (!b || desliz) return;
+    if (byId(b.dataset.pide)) return abrirFicha(b.dataset.pide);
+    if (vista !== b.dataset.ver) elegirVista(b.dataset.ver); $("#productos").scrollIntoView(); });
+  /* primero baja solo la foto que se ve; las demás, apenas termina de cargar la página (la de ofertas, solo si hay ofertas) */
+  const bajarFotos = () => lams.forEach(l => { if (!l.hidden) l.querySelector("img").loading = "eager"; });
+  if (document.readyState === "complete") bajarFotos(); else addEventListener("load", bajarFotos);
+  /* se llama cada vez que llegan las ofertas de la planilla */
+  portadaOfertas = lista => PORTADA.forEach((l, i) => { if (!l.ofertas) return;
+    if (!lista.length && i === k) ir(k + 1, 1);
+    lams[i].hidden = bs[i].hidden = !lista.length;
+    if (document.readyState === "complete") bajarFotos();
+    if (lista.length) lams[i].querySelector("[data-desde-of]").innerHTML = `Combos desde <b>${clp(Math.min(...lista.map(o => o.precio)))}</b>`; });
+  new IntersectionObserver(([en]) => caja.classList.toggle("fuera", !en.isIntersecting), {threshold:.3}).observe(pista);
+})();
+
+/* ---------- CONSULTA: profesiones que se van encendiendo ---------- */
 const profes = [...document.querySelectorAll("#profes span")]; let pi = 0;
 const luz = () => { profes.forEach((s, i) => s.classList.toggle("on", i === pi)); pi = (pi + 1) % profes.length; };
 luz(); if (!reduce) setInterval(luz, 1700);
@@ -1253,20 +1417,20 @@ if (!reduce) setInterval(() => {
 }, 4200);
 function activaLibro(el){ if (!el) return; el._anim = animaLibro(el); ioLibro.observe(el); }
 /* 1) tarjetas que aparecen al bajar, de una en una; cada una solo la primera vez que se ve */
-const yaVistas = new Set();
+const yaVistas = new Set(), claveTarj = t => t.dataset.pl ? "pl-" + t.dataset.pl : t.dataset.id;
 const ioRevela = new IntersectionObserver(es => {
   let n = 0;
   es.forEach(e => {
     if (!e.isIntersecting) return;
-    const t = e.target; ioRevela.unobserve(t); yaVistas.add(t.dataset.id);
+    const t = e.target; ioRevela.unobserve(t); yaVistas.add(claveTarj(t));
     setTimeout(() => t.classList.add("in"), (n++) * 110);
   });
 }, {threshold:.25});
 function revelarTarjetas(animar){
   ioRevela.disconnect();
   if (!animar || reduce) return;   /* buscador o menos movimiento: quedan tal cual */
-  grilla.querySelectorAll(".tarjeta[data-id]").forEach(t => {
-    if (yaVistas.has(t.dataset.id)) return;
+  grilla.querySelectorAll(".tarjeta").forEach(t => {
+    if (yaVistas.has(claveTarj(t))) return;
     t.classList.add("revela"); ioRevela.observe(t);
   });
 }
@@ -1293,7 +1457,7 @@ function pintarGrilla(animar = true){
   grilla.querySelectorAll(".lib").forEach(activaLibro);
   grilla.querySelectorAll(".lamina.rota").forEach(l => ioRota.observe(l));
   colorearFilas();
-  revelarTarjetas(vista === "catalogo" && animar !== false);
+  revelarTarjetas(animar !== false);
   pintarOfertas();
 }
 /* ---------- OFERTAS ESPECIALES ----------
@@ -1429,23 +1593,24 @@ function aplicarVista(){
   $("#testimonios").hidden = !cat;   /* los testimonios son de productos del catálogo */
   pintarGrilla();
 }
-let transVista = null;
-function elegirVista(v){
+/* cambio de categoría: lo que se ve se desvanece hacia arriba, se cambia el contenido y lo nuevo sube suave.
+   Con "directo" cambia sin animación (cuando además hay que saltar a otra parte de la página) */
+const zonaVista = [$("#bajadaVista"), $(".cambio .buscar"), $("#guia"), grilla, $("#ofertas"), $("#proceso"), $("#testimonios")];
+let relojVista = null;
+function elegirVista(v, directo){
+  if (v === vista && !directo) return;
   vista = v;
   vistas.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.vista === v));
-  moverBarra();
-  /* si todavía va una transición (cambio muy rápido), se corta y se cambia directo, sin dejar restos de la vista anterior */
-  if (transVista){ transVista.skipTransition(); transVista = null; aplicarVista(); return; }
-  if (document.startViewTransition && !reduce && !document.hidden){
-    const t = transVista = document.startViewTransition(aplicarVista);
-    t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (transVista === t) transVista = null; });
-  }
-  else aplicarVista();
+  moverBarra(); clearTimeout(relojVista);
+  const poner = c => zonaVista.forEach(x => { x.classList.remove("vista-sale", "vista-llega"); if (c) x.classList.add(c); });
+  if (directo || reduce){ poner(); return aplicarVista(); }
+  poner("vista-sale");
+  relojVista = setTimeout(() => { aplicarVista(); poner("vista-llega"); relojVista = setTimeout(poner, 850); }, 300);
 }
 vistas.addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) elegirVista(b.dataset.vista); });
 document.querySelector("[data-ir=planners]").addEventListener("click", () => elegirVista("planners"));
 /* el enlace a Testimonios vuelve al catálogo si estabas viendo planners */
-document.querySelector('.nav a[href="#testimonios"]').addEventListener("click", () => { if (vista !== "catalogo") elegirVista("catalogo"); });
+document.querySelector('.nav a[href="#testimonios"]').addEventListener("click", () => { if (vista !== "catalogo") elegirVista("catalogo", true); });
 $("#q").addEventListener("input", () => pintarGrilla(false));
 addEventListener("resize", () => { moverBarra(); colorearFilas(); });
 document.fonts.ready.then(moverBarra);
@@ -1457,19 +1622,19 @@ let ultimoFoco = null;
 function abrir(p){
   ultimoFoco = document.activeElement;
   [ficha, cajon, pol].forEach(x => { x.classList.toggle("on", x === p); x.inert = x !== p; });
-  velo.classList.add("on"); document.body.style.overflow = "hidden"; cinta.classList.add("pausa");
+  velo.classList.add("on"); document.body.style.overflow = "hidden";
   setTimeout(() => p.querySelector(".cerrar,.cerrar-pol").focus({preventScroll:true}), 50);
 }
 function cerrar(){
   [ficha, cajon, pol].forEach(x => { x.classList.remove("on"); x.inert = true; });
-  velo.classList.remove("on"); document.body.style.overflow = ""; cinta.classList.remove("pausa"); P.tok++; $("#grande").classList.remove("zoom");
+  velo.classList.remove("on"); document.body.style.overflow = ""; P.tok++; $("#grande").classList.remove("zoom");
   ultimoFoco?.focus?.({preventScroll:true});
 }
 velo.onclick = cerrar;
 document.querySelectorAll("[data-cerrar]").forEach(b => b.onclick = cerrar);
 addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 document.addEventListener("click", e => {
-  const t = e.target.closest(".tarjeta,.panel"); if (!t) return;
+  const t = e.target.closest(".tarjeta"); if (!t) return;
   t.dataset.pl ? abrirPlanner(t.dataset.pl) : abrirFicha(t.dataset.id, t.classList.contains("tarjeta") ? t : null);
 });
 /* medidas para la foto que cae al canasto */
@@ -1872,7 +2037,7 @@ $("#polInd").onclick = e => { const a = e.target.closest("a"); if (!a) return; e
   document.querySelectorAll("#polInd a").forEach(x => x.classList.toggle("on", x === a)); };
 pol.querySelectorAll("a.wa").forEach(a => a.href = waLink("¡Hola Heart Graphic! Tengo una duda sobre las políticas 💜"));
 if (location.hash === "#politicas") abrirPoliticas();
-if (location.hash === "#planners"){ elegirVista("planners"); requestAnimationFrame(() => $("#productos").scrollIntoView()); }
+if (location.hash === "#planners"){ elegirVista("planners", true); requestAnimationFrame(() => $("#productos").scrollIntoView()); }
 
 /* ---------- buscador (lupa del menú en celular) y botón para volver al catálogo ---------- */
 /* la lupa abre un panel con todos los productos y agendas; al tocar uno se abre su ficha */
@@ -1940,8 +2105,6 @@ function jsonSuave(txt){
   } catch(_){ console.warn("Celda con JSON mal escrito, se ignora:", s.slice(0,120)); return null; }
 }
 
-/* "si" / "sí" / "x" / 1 / true = va en la cinta de "Tu consulta" (columna "carrusel") */
-const esSi = v => /^(si|sí|s|x|1|true|yes)$/i.test(String(v ?? "").trim());
 
 function normColores(raw){
   const o = jsonSuave(raw);
@@ -2033,7 +2196,6 @@ async function cargaProductos(){
       mat: normMaterial(col(r, "material")).flatMap(m => [m.titulo, ...m.detalle]).filter(Boolean),
       fotos, paginas, cols: normColores(col(r, "colores")), vars, dcto: normDcto(col(r, "descuento")),
       rotar: String(col(r, "rotar") ?? "si").trim().toLowerCase() !== "no",
-      cinta: esSi(col(r, "carrusel")),
       /* si la imagen_principal está en la carpeta de una agenda (assets/productos/planners/agendas/<id>/),
          la tarjeta del catálogo abre la ficha de esa agenda: visor animado, portadas y su precio de Planners */
       pl: (principal.match(/planners\/agendas\/([\w-]+)\//) || [])[1] || "" });
@@ -2104,7 +2266,7 @@ const conTope = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]
 const pProd = cargaProductos().then(lista => {
   if (!lista.length) return;
   PRODUCTOS.splice(0, PRODUCTOS.length, ...lista);
-  pintarCinta(); if (vista === "catalogo") pintarGrilla();
+  pintarDesde(); if (vista === "catalogo") pintarGrilla();
   console.info(`Catálogo cargado desde Google Sheets: ${lista.length} productos.`);
 }).catch(e => console.warn("No se pudo leer la planilla; se muestra el catálogo de respaldo.", e));
 agLista = cargaPlanners().then(lista => {
@@ -2117,7 +2279,7 @@ conTope(Promise.allSettled([pProd, agLista]), ESPERA_PRECIOS).then(finEspera);
 Promise.all([cargaOfertas().catch(() => []), pProd, agLista]).then(([l]) => {
   OFERTAS = l.map(armarOferta).filter(o => !o.errores.length);   /* una oferta mal escrita no se muestra (el aviso queda en la consola) */
   const tab = vistas.querySelector("[data-vista=ofertas]");
-  tab.hidden = !OFERTAS.length;
+  tab.hidden = !OFERTAS.length; portadaOfertas(OFERTAS);
   if (!OFERTAS.length && vista === "ofertas") elegirVista("catalogo"); else moverBarra(); const vivas = new Set(l.map(o => o.n));
   const antes = pedido.length; pedido = pedido.filter(it => !it.of || vivas.has(it.of));
   if (pedido.length !== antes){ guardar(); pintarPedido(); }
