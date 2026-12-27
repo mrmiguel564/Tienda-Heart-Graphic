@@ -1,0 +1,4 @@
+# Netlify: antes de publicar arma las páginas de cada producto, el mapa del sitio y la página de error.
+[build]
+  command = "python3 herramientas/generar_paginas.py"
+  publish = "."
