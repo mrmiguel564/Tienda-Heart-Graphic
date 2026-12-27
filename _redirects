@@ -8,3 +8,14 @@
 /planners_heart_graphic.xlsx            /   404!
 /pestanas_planners.xlsx                 /   404!
 /pestanas_planners_y_testimonios.xlsx   /   404!
+/.claude/*                              /   404!
+/CLAUDE.md                              /   404!
+/herramientas/*                         /   404!
+
+# Enlaces cortos para compartir (llevan a la página del producto).
+/recetarios      /recetarios-medicos      301
+/carnets         /carnet-veterinario      301
+/imanes          /imanes-para-refrigerador   301
+/tarjetas        /tarjetas-de-presentacion   301
+/planner-2027    /agenda-planner-anual    301
+/agenda-2027     /agenda-planner-anual    301

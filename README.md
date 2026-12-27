@@ -1,7 +1,7 @@
 # Heart Graphic · Tienda de diseños personalizados
 
 Sitio de la tienda **Heart Graphic** (tazones, stickers, tarjetas, carnets, talonarios y más).
-Es una página estática (HTML + CSS + JS, sin build): los pedidos se hacen por **WhatsApp** y el catálogo se lee desde una **planilla de Google Sheets**, así que cambiar precios o productos no requiere tocar código.
+Es una página estática (HTML + CSS + JS): los pedidos se hacen por **WhatsApp** y el catálogo se lee desde una **planilla de Google Sheets**, así que cambiar precios o productos no requiere tocar código.
 
 - Instagram: [@heartgraphic_](https://www.instagram.com/heartgraphic_)
 - Hosting: Netlify, con deploy automático desde GitHub
@@ -148,6 +148,15 @@ Pestaña del Catálogo: bajo el título hay un switch **Catálogo / Planner** (c
 ### Testimonios en Google Sheets
 
 Pestaña `testimonios` (en `pestanas_planners_y_testimonios.xlsx`): `activo`, `nombre`, `instagram` (se muestra como @usuario con el ícono, **sin enlace**; si no tiene, un texto: "Pedido directo de WhatsApp" sale con el ícono de WhatsApp y cualquier otro, como "Pedido personalizado", sin ícono), `producto`, `texto`, `foto` (URL de la foto del pedido, opcional), `lado_foto` (derecha, por defecto, o izquierda) y `respuesta` (opcional; vacío = "¡Gracias, (nombre)! Nos encantó hacerlo"). Se muestran en el orden de la pestaña. La sección de testimonios solo se ve en **Catálogo**; en Planners se oculta. Cada testimonio se ve como una **conversación**: la inicial del nombre en el círculo (nunca fotos ni logos de la persona), nombre, @instagram y "Pedido real"; el texto en uno o dos globos (se corta entre oraciones), las estrellas y la respuesta de Heart Graphic. Al lado va la foto como **polaroid** con el producto escrito abajo en Neulis; en celular la polaroid va arriba. Sin foto, el producto aparece bajo el nombre ("Pidió: …").
+
+## Páginas de producto y Google
+
+Cada producto y agenda tiene su enlace (`heartgraphic.cl/recetarios-medicos`). En cada publicación Netlify ejecuta `herramientas/generar_paginas.py`, que arma las páginas a partir de `index.html`, más `sitemap.xml`, `robots.txt` y `404.html`. No se guardan en el repositorio.
+
+- Enlaces, títulos y textos: `assets/js/enlaces.js`. Un enlace publicado no se cambia.
+- Un producto nuevo en la planilla lleva siempre un número (id) nuevo: reutilizar uno antiguo haría que su enlace muestre otro producto. Para que Google lo encuentre hay que agregarlo en `enlaces.js`.
+- Imagen al compartir: `assets/compartir/<enlace>.jpg` (1200×630).
+- Verlo en este computador: `python herramientas/generar_paginas.py --servir 8010`.
 
 ## Ramas y despliegue (Netlify)
 
