@@ -522,6 +522,103 @@ footer .redes .ic{width:19px;height:19px}
 /* en celular va más arriba para no tapar el precio de las tarjetas */
 @media (max-width:820px){.subir{bottom:calc(96px + env(safe-area-inset-bottom));right:14px}}
 
+/* ================= COMPARA LOS TAMAÑOS: piezas reales dibujadas a escala ================= */
+.tam-cuerpo{max-width:1180px;margin:0 auto;padding:0 var(--gutter) clamp(40px,6vw,70px)}
+.pol-cab.tam-cab{padding-top:clamp(32px,5vw,56px);padding-bottom:22px}.pol-cab.tam-cab h2{font-size:clamp(2rem,4.4vw,3.2rem);max-width:none}.pol-cab.tam-cab p{margin-top:10px;max-width:none}
+/* lista de productos: columna a la izquierda en computador, un desplegable en celular; no aparece si se entra desde un producto */
+.tam-nav{margin-bottom:16px}.tam-panel{min-width:0}
+.tam-prods{display:none}
+.tam-sel span{display:block;margin-bottom:6px;font-family:Neulis;font-weight:700;font-size:.9rem;color:var(--ink)}
+.tam-sel select{width:100%;max-width:420px;min-height:52px;padding:0 44px 0 18px;border-radius:16px;border:1.5px solid var(--ink);color:var(--ink);font-family:Neulis;font-weight:700;font-size:1.05rem;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233F3C66' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/20px}
+.solo .tam-nav{display:none}
+@media (min-width:1100px){
+  .tam-cuerpo:not(.solo){display:grid;grid-template-columns:216px minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+  .tam-sel{display:none}.tam-prods{display:flex;flex-direction:column;gap:2px}
+  .tam-prods button{min-height:42px;padding:0 14px;border-radius:12px;text-align:left;color:var(--ink);font-family:Neulis;font-weight:700;font-size:.95rem;transition:background .2s}
+  .tam-prods button:hover{background:var(--lila-10)}.tam-prods button[aria-pressed=true]{background:var(--ink);color:#fff}}
+.tam-mesa{border:1px solid var(--linea);border-radius:28px;background:linear-gradient(135deg,var(--celeste-10),var(--lila-10));padding:16px clamp(12px,2.5vw,28px) 22px}
+.tam-modos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.tam-seg{display:inline-flex;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--linea)}
+.tam-seg button{min-height:38px;padding:0 1em;border-radius:999px;color:var(--ink);font-family:Neulis;font-weight:700;font-size:.85rem;transition:background .25s}
+.tam-seg button[aria-pressed=true]{background:var(--lila)}
+.tam-esc{position:relative;margin-top:18px}
+/* al cambiar de vista solo aparece con suavidad: nada se agranda ni se achica */
+.tam-esc.entra{animation:tamEntra .35s ease-out}@keyframes tamEntra{from{opacity:0}}
+.tam-pz{position:absolute;transition:left .95s cubic-bezier(.5,.05,.25,1),top .95s cubic-bezier(.5,.05,.25,1),width .95s cubic-bezier(.5,.05,.25,1)}
+.tam-pz .manilla{bottom:calc(100% + 42px)!important}
+.tam-esc.fijo *{transition:none!important}
+/* hoja doblada: la portada no cambia de tamaño y las otras caras giran desde atrás sobre el doblez */
+.doblez{position:absolute;top:0;bottom:0;right:0;width:var(--pw);perspective:1500px;perspective-origin:0 50%}
+.doblez .haz,.doblez .env{position:absolute;inset:0;background-color:#fff;background-repeat:no-repeat;backface-visibility:hidden;box-shadow:0 0 0 1px rgba(63,60,102,.12)}
+.doblez .portada{border-radius:0 3px 3px 0;box-shadow:0 14px 22px -12px rgba(63,60,102,.45),0 0 0 1px rgba(63,60,102,.12)}
+.doblez .env{transform:rotateY(180deg);background:linear-gradient(90deg,#fff,#eeebf8)}
+.doblez .ala{position:absolute;top:0;bottom:0;left:-100%;width:100%;transform-origin:100% 50%;transform-style:preserve-3d;transform:rotateY(-180deg);transition:transform .95s cubic-bezier(.5,.05,.25,1)}
+.doblez .ala .ala{transform:rotateY(-178deg)}
+.abierta .doblez .ala{transform:none}
+.tam-pz .cara{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:#fff;box-shadow:0 14px 22px -12px rgba(63,60,102,.45),0 0 0 1px rgba(63,60,102,.1)}
+.tam-pz .cara img{width:100%;height:100%;object-fit:fill;display:block}
+.tam-pz .cara svg{width:100%;height:100%;display:block}
+.tam-pz .cara.stk{border-radius:16%;display:grid;place-items:center}.tam-pz .cara.stk img{width:62%;height:62%;object-fit:contain}
+.tam-pz .tag{position:absolute;top:6px;right:6px;z-index:2;color:var(--ink);font-family:Neulis;font-weight:800;font-size:1rem;white-space:nowrap}
+.tam-pz .tag.fuera{top:auto;right:auto;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+/* medidas: línea gruesa con topes y el número al lado; si van una sobre otra, cada una en su nivel (--n) */
+.tam-pz .an,.tam-pz .al{position:absolute;color:var(--tc)}
+.tam-pz .an{left:0;right:0;top:calc(100% + 8px + (var(--n,0) + var(--e,0)) * 36px);height:32px;transition:top .5s var(--ease)}
+.tam-pz .al{top:0;bottom:0;right:calc(100% + 7px + var(--n,0) * 36px);width:32px}
+.tam-pz .an::before,.tam-pz .al::before{content:"";position:absolute;border:solid currentColor}
+.tam-pz .an::before{left:0;right:0;top:0;height:11px;border-width:0 3px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat}
+.tam-pz .al::before{top:0;bottom:0;right:0;width:11px;border-width:3px 0;background:linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.tam-pz .an span,.tam-pz .al span{position:absolute;color:var(--ink);font-family:Neulis;font-weight:700;font-size:.92rem;line-height:1;white-space:nowrap}
+.tam-pz .an span{top:15px;left:50%;transform:translateX(-50%)}
+.tam-pz .al span{right:14px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
+/* alto a la derecha (uno sobre otro): --d lleva la línea hasta el borde de la pieza más ancha */
+.tam-pz .al.der{right:auto;left:calc(100% + var(--d,0px) + 7px + var(--n,0) * 36px)}
+.tam-pz .al.der::before{right:auto;left:0}.tam-pz .al.der span{right:auto;left:14px}
+.tam-pz .caras{position:absolute;left:0;right:0;top:100%;display:flex;height:36px;opacity:0;transition:opacity .2s}
+.tam-pz .caras .an{position:relative;top:8px;flex:1;margin:0 2px;color:var(--lila-deep)}
+.abierta .caras{opacity:1;transition:opacity .35s .55s}
+.tam-ref .cara{border-radius:7px;background:linear-gradient(135deg,#fff,#eceaf6);box-shadow:0 0 0 1.5px rgba(63,60,102,.28)}
+.tam-ref .cara::before{content:"";position:absolute;left:10%;top:34%;width:15%;height:22%;border-radius:3px;background:var(--lila)}
+.tam-ref .cara::after{content:"";position:absolute;left:10%;bottom:14%;width:52%;height:7%;border-radius:3px;background:rgba(63,60,102,.2)}
+.tam-ref small{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;text-align:center;font-size:.78rem;line-height:1.3;color:var(--ink)}
+.tam-dato{margin:18px 0;text-align:center;font-size:clamp(1.05rem,1.8vw,1.25rem);line-height:1.4}.tam-dato b{font-family:Neulis;font-weight:800}
+.tam-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tam-op{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:20px;background:#fff;border:1px solid var(--linea)}
+.tam-op h3{font-size:1.2rem;font-weight:800}.tam-op p{font-size:.95rem;line-height:1.45}
+.tam-op .btn{margin-top:auto}.tam-op .de{margin-bottom:12px;color:var(--ink)}.tam-op .de b{font-family:Neulis;font-weight:800}
+.tam-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:12px;padding:0 1.2em 0 1em;border-radius:999px;background:var(--celeste-10);border:1.5px solid var(--celeste-deep);color:var(--ink);font-family:Neulis;font-weight:700;font-size:.92rem;transition:background .2s}.tam-link:hover{background:#fff}
+.tam-link svg{width:22px;height:22px;fill:none;stroke:var(--celeste-deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:820px){.tam-mesa{border-radius:22px;padding:12px 10px 16px}.tam-modos{justify-content:center}
+  .tam-pz .tag{font-size:.88rem}.tam-pz .an span,.tam-pz .al span{font-size:.86rem}
+  .tam-lista{grid-template-columns:1fr 1fr;gap:8px}.tam-op{padding:14px}.tam-op h3{font-size:1.05rem}.tam-op p{font-size:.86rem}.tam-op .btn{padding-inline:.6em;font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){.tam-esc.entra{animation:none}.tam-pz,.tam-pz *{transition:none!important}}
+
+.tam-pz .cara.rec{background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 8px 9px rgba(63,60,102,.3))}
+.tam-pz .cara.cubre img{object-fit:cover}.tam-pz .cara.cred{border-radius:7px}
+/* bolsa kraft blanca: cuerpo a escala, con la manilla por fuera de la medida */
+.tam-pz .cara.bolsa{overflow:visible;display:grid;place-items:center;background:linear-gradient(90deg,#e9e7f1 0 9%,#fff 9% 100%)}
+.tam-pz .cara.bolsa img{width:56%;height:auto;margin-left:9%}
+.tam-pz .cara.bolsa i{position:absolute;bottom:100%;left:34%;width:38%;height:34px;border:7px solid #fff;border-bottom:0;border-radius:5px 5px 0 0;filter:drop-shadow(0 0 1px rgba(63,60,102,.45))}
+.tam-op .uso{font-family:Neulis;font-weight:700;padding:.4em .7em;margin:2px 0 4px;border-radius:10px;background:var(--lila-10);align-self:flex-start}
+.tam-foto{height:110px;width:auto;align-self:center;margin-bottom:6px}
+.tam-dato[hidden]+.tam-lista{margin-top:18px}
+/* uno sobre otro: el nombre va junto a su medida, para no tapar el diseño */
+.tam-esc.encima:not(.pastillas) .tag{display:none}
+/* mini y maxi: el nombre va en una pastilla del color de su carnet */
+.tam-esc.pastillas .tag{min-width:78px;padding:.42em .95em .46em;border-radius:999px;background:var(--celeste);font-size:1.12rem;line-height:1;text-align:center;transition:left .95s cubic-bezier(.5,.05,.25,1),bottom .95s cubic-bezier(.5,.05,.25,1)}
+.tam-esc.pastillas .tam-pz:nth-child(2) .tag{background:var(--lila)}
+/* destello del tamaño recién elegido en "Compara los tamaños" */
+.opcion.elegida{animation:elegidaAro 1.6s ease-out}
+.opcion.elegida::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);transform:translateX(-100%);animation:elegidaBrillo .9s .15s ease-in-out}
+.opcion.elegida .pt{animation:elegidaPunto .7s .15s cubic-bezier(.3,1.6,.5,1)}
+@keyframes elegidaAro{0%{box-shadow:inset 0 0 0 0 var(--ink);background:var(--lila-10)}20%,60%{box-shadow:inset 0 0 0 2.5px var(--ink);background:color-mix(in srgb,var(--lila) 55%,#fff)}100%{box-shadow:inset 0 0 0 0 transparent;background:var(--lila-10)}}
+@keyframes elegidaBrillo{to{transform:translateX(100%)}}
+@keyframes elegidaPunto{0%,100%{transform:none}45%{transform:scale(1.45)}}
+@media (prefers-reduced-motion:reduce){.opcion.elegida .pt,.opcion.elegida::after{animation:none}}
+.ficha[data-directo]{transition:none!important}
+#tamanos.funde:not(.on){transform:none;opacity:0;transition:opacity .35s ease-out,visibility 0s .35s}
+/* celulares muy angostos: nombres un poco más chicos para que no topen con las medidas */
+@media (max-width:350px){.tam-esc:not(.pastillas) .tam-pz .tag{font-size:.76rem}}
 /* ================= POLÍTICAS (mismo contenido que la web, con el diseño nuevo) ================= */
 .politicas{position:fixed;inset:0;z-index:95;background:var(--papel);overflow-y:auto;overscroll-behavior:contain;transform:translateY(102%);transition:transform .6s var(--ease);color:var(--ink)}
 .politicas.on{transform:none}
@@ -1045,7 +1142,7 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   </div>
 </section>
 <footer><span>Heart Graphic · Diseños personalizados</span>
-  <nav class="redes" aria-label="Redes sociales"><a class="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a><a href="https://instagram.com/heartgraphic_" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@heartgraphic_" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic"><use href="#i-tt"/></svg></a></nav><div class="pie-info"><a href="#preguntas" id="verPreg">Preguntas frecuentes</a><a href="#politicas" id="verPol">Políticas de la tienda</a></div></footer>
+  <nav class="redes" aria-label="Redes sociales"><a class="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a><a href="https://instagram.com/heartgraphic_" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@heartgraphic_" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic"><use href="#i-tt"/></svg></a></nav><div class="pie-info"><a href="#tamanos" id="verTam">Compara los tamaños</a><a href="#preguntas" id="verPreg">Preguntas frecuentes</a><a href="#politicas" id="verPol">Políticas de la tienda</a></div></footer>
 <button class="subir" id="subir" type="button" aria-label="Volver al inicio del catálogo"><svg class="ic"><use href="#i-flecha"/></svg></button>
 <aside class="politicas" id="preguntas" role="dialog" aria-modal="true" aria-labelledby="t-preg" inert>
   <div class="pol-barra"><img src="assets/logos/logo_recorte.svg" alt="Heart Graphic"><button class="pol-volver cerrar-pol" type="button" data-cerrar><svg class="ic"><use href="#i-izq"/></svg>Volver a la tienda</button></div>
@@ -1053,6 +1150,18 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   <div class="preg-lista" id="pregLista"></div>
   <div class="pol-fin"><h3>¿Te quedó alguna duda?</h3><p>Escríbenos y te respondemos rápido</p>
     <div class="canales"><a class="canal lleno wa" href="#" target="_blank" rel="noopener"><span><svg class="ic"><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><b>+569 4691 0637</b></div></a></div></div>
+</aside>
+<aside class="politicas" id="tamanos" role="dialog" aria-modal="true" aria-labelledby="t-tam" inert>
+  <div class="pol-barra"><img src="assets/logos/logo_recorte.svg" alt="Heart Graphic"><button class="pol-volver cerrar-pol" type="button" id="tamVolver"><svg class="ic"><use href="#i-izq"/></svg><span>Volver a la tienda</span></button></div>
+  <header class="pol-cab tam-cab"><h2 id="t-tam">Compara los tamaños</h2><p id="tamSub"></p></header>
+  <div class="tam-cuerpo" id="tamCuerpo">
+    <nav class="tam-nav"><label class="tam-sel"><span>Producto</span><select id="tamSel"></select></label><div class="tam-prods" id="tamProds" role="group" aria-label="Producto"></div></nav>
+    <div class="tam-panel">
+    <div class="tam-mesa"><div class="tam-modos" id="tamModos"></div><div class="tam-esc" id="tamEsc"></div></div>
+    <p class="tam-dato" id="tamDato" aria-live="polite"></p>
+    <div class="tam-lista" id="tamLista"></div>
+    </div>
+  </div>
 </aside>
 <aside class="politicas" id="politicas" role="dialog" aria-modal="true" aria-labelledby="t-pol" inert>
   <div class="pol-barra"><img src="assets/logos/logo_recorte.svg" alt="Heart Graphic"><button class="pol-volver cerrar-pol" type="button" data-cerrar><svg class="ic"><use href="#i-izq"/></svg>Volver a la tienda</button></div>
@@ -1729,16 +1838,16 @@ document.fonts.ready.then(moverBarra);
 pintarGrilla(); moverBarra();
 
 /* ---------- PANELES (ficha y pedido) ---------- */
-const ficha = $("#ficha"), velo = $("#velo"), cajon = $("#cajon"), pol = $("#politicas"), preg = $("#preguntas");
+const ficha = $("#ficha"), velo = $("#velo"), cajon = $("#cajon"), pol = $("#politicas"), preg = $("#preguntas"), tam = $("#tamanos");
 let ultimoFoco = null;
 function abrir(p){
   ultimoFoco = document.activeElement; p.scrollTop = 0;   /* siempre parte desde arriba */
-  [ficha, cajon, pol, preg].forEach(x => { x.classList.toggle("on", x === p); x.inert = x !== p; });
+  [ficha, cajon, pol, preg, tam].forEach(x => { x.classList.toggle("on", x === p); x.inert = x !== p; });
   velo.classList.add("on"); document.body.style.overflow = "hidden";
   setTimeout(() => p.querySelector(".cerrar,.cerrar-pol").focus({preventScroll:true}), 50);
 }
 function cerrar(){
-  [ficha, cajon, pol, preg].forEach(x => { x.classList.remove("on"); x.inert = true; });
+  [ficha, cajon, pol, preg, tam].forEach(x => { x.classList.remove("on"); x.inert = true; });
   velo.classList.remove("on"); document.body.style.overflow = ""; P.tok++; $("#grande").classList.remove("zoom");
   ultimoFoco?.focus?.({preventScroll:true});
 }
@@ -1860,7 +1969,7 @@ function abrirFicha(id, tarjeta){
     ${ob ? `<div class="obliga" id="fObl"><span class="etq">${ob.etq} <small>Obligatorio</small></span>
       <div class="opciones dos" id="fAcab">${ob.ops.map((o, i) => opcion("data-a", i, false, o, "")).join("")}</div>
       <p class="falta" id="fFalta" role="alert"></p></div>` : ""}
-    <div><span class="etq">Cantidad</span><div class="escala" id="fEscala" role="radiogroup" aria-label="Cantidad"></div></div>
+    <div><span class="etq">Cantidad</span><div class="escala" id="fEscala" role="radiogroup" aria-label="Cantidad"></div>${(c => c ? `<button class="tam-link" type="button" data-tam="${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v3"/></svg>Compara los tamaños</button>` : "")(tieneTam(p.id))}</div>
     ${p.notas.trim() ? `<p class="notas">${esc(p.notas)}</p>` : ""}
     <div class="pie-ficha"><button class="btn btn-line" type="button" id="fAgregar">Agregar al pedido</button>
       <a class="btn btn-wa" id="fWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Pedir por WhatsApp</a></div>`;
@@ -2183,6 +2292,145 @@ $("#polInd").onclick = e => { const a = e.target.closest("a"); if (!a) return; e
   document.querySelectorAll("#polInd a").forEach(x => x.classList.toggle("on", x === a)); };
 pol.querySelectorAll("a.wa").forEach(a => a.href = waLink("¡Hola Heart Graphic! Tengo una duda sobre las políticas 💜"));
 if (location.hash === "#politicas") abrirPoliticas();
+/* ---------- COMPARA LOS TAMAÑOS: para sumar un producto, se agrega un bloque a esta lista.
+   m = medidas en cm [ancho, alto], una por cada modo · v = parte del nombre del formato en la planilla ---------- */
+const TAM_IMG = "assets/tamanos/";
+const foto = (f, cl) => `<div class="cara ${cl || ""}"><img src="${TAM_IMG + f}.webp" alt=""></div>`;
+/* hoja doblada: la portada es la última cara; las demás salen girando desde atrás, unidas una a otra */
+const doblada = (f, n) => { const cara = i => `style="background-image:url(${TAM_IMG + f}.webp);background-size:${n * 100}% 100%;background-position:${i / (n - 1) * 100}% 0"`;
+  const ala = i => i < 0 ? "" : `<div class="ala"><i class="haz" ${cara(i)}></i><i class="env"></i>${ala(i - 1)}</div>`;
+  return `<div class="doblez">${ala(n - 2)}<i class="haz portada" ${cara(n - 1)}></i></div>`; };
+/* pieza: nombre, id del producto en la planilla, parte del nombre del formato, imagen y medidas */
+const pz = (n, prod, v, f, m, mas) => ({n, prod, v, f, m:Array.isArray(m[0]) ? m : [m], html:() => Array.isArray(m[0]) ? doblada(f, Math.round(m[1][0] / m[0][0])) : foto(f, mas && mas.cl), ...mas});
+const bolsa = (n, w, h) => pz(n, 8, n, "", [w, h], {html:() => `<div class="cara bolsa"><i></i><img src="assets/logos/logo_completo.svg" alt=""></div>`});
+const REC = {cl:"rec"};
+/* etiqueta de envío plana, dibujada en 10 x 8 cm (1000 x 800) con los campos de siempre y el logo actual */
+const etiquetaEnvio = () => {
+  const casilla = (x, y, t) => `<rect x="${x}" y="${y - 27}" width="34" height="34" rx="9" fill="#fff" stroke="#A88EE0" stroke-width="4"/><text x="${x + 50}" y="${y}">${t}</text>`;
+  return `<div class="cara"><svg viewBox="0 0 1000 800" width="100%" height="100%" style="display:block" role="img" aria-label="Etiqueta con datos de envío">
+    <defs><linearGradient id="gEnv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CDAF4"/><stop offset="1" stop-color="#CDB9F9"/></linearGradient></defs>
+    <rect width="1000" height="800" fill="url(#gEnv)"/><rect x="34" y="34" width="932" height="732" rx="34" fill="#fff"/>
+    <g fill="#3F3C66" font-family="NeulisAlt,Neulis,sans-serif" font-size="34" font-weight="600">
+    <text x="84" y="138" font-size="62" font-weight="800">Datos de envío</text><image href="assets/logos/logo_recorte.svg" x="636" y="72" width="280" height="100" preserveAspectRatio="xMaxYMid meet"/>
+    ${[["Nombre", 262], ["RUT", 344], ["Teléfono", 426], ["Dirección", 508], ["", 590]].map(([t, y]) => `<text x="84" y="${y - 6}">${t}</text><path d="M${t ? 270 : 84} ${y}H916" stroke="#3FC1E0" stroke-width="3"/>`).join("")}
+    ${casilla(84, 672, "Pagado")}${casilla(330, 672, "Por pagar")}${casilla(84, 728, "Domicilio")}${casilla(330, 728, "Sucursal")}
+    <g text-anchor="end" font-size="42" font-weight="800" fill="#A88EE0"><text x="916" y="676">¡Gracias por</text><text x="916" y="726">tu compra!</text></g></g></svg></div>`; };
+const COMPARA = [
+  {id:"carnets", t:"Carnets", pastillas:true, modos:["Cerrado", "Abierto"], dato:[0, 1, "El carnet maxi", "del mini"], items:[
+    pz("Mini", 7, "Mini", "carnet-mini", [[10, 14.5], [20, 14.5]]), pz("Maxi", 7, "Maxi", "carnet-maxi", [[13.5, 21], [27, 21]])]},
+  {id:"libro", t:"Carnet tipo libro", modos:["Cerrado", "Abierto"], items:[pz("Tipo libro", 18, "", "carnet-libro", [[13.5, 21], [27, 21]], {sub:"Con hoja interior extra"})]},
+  {id:"triptico", t:"Tríptico", modos:["Cerrado", "Abierto"], items:[pz("Tríptico", 21, "", "triptico", [[9.9, 21], [29.7, 21]], {sub:"Se dobla en tres caras de 9,9 cm", caras:3})]},
+  {id:"recetarios", t:"Recetarios", juntos:true, dato:[0, 1, "El tamaño carta", "del media carta"], items:[
+    pz("Media carta", 6, "Media", "media-carta", [14, 21.6], {sub:"El tamaño clásico para recetas"}),
+    pz("Carta", 6, "Carta 21", "carta", [21.6, 27.9], {sub:"Ideal para documentos con mucho texto"})]},
+  {id:"mini", t:"Mini talonario", juntos:true, dato:[0, 1, "El media carta", "del mini talonario"], items:[
+    pz("Mini talonario", 20, "", "mini-talonario", [15, 10], {sub:"Para certificados, con talón prepicado"}),
+    pz("Media carta", 6, "Media", "media-carta", [14, 21.6], {soloDibujo:true})]},
+  {id:"imanes", t:"Imanes", dato:[0, 1, "El imán grande", "del simple"], items:[
+    pz("Simple", 5, "Simple", "iman-refri-simple", [5, 5.5]), pz("Grande", 5, "Grande", "iman-refri-grande", [5.5, 10])]},
+  {id:"calendarios", t:"Imanes con calendario", dato:[0, 1, "El imán grande", "del chico"], items:[
+    pz("Chico", 14, "Chico", "iman-chico", [7.5, 11.2]), pz("Grande", 14, "Grande", "iman-grande", [7.5, 14.9])]},
+  {id:"tarjetas", t:"Tarjetas", items:[
+    pz("Presentación", 4, "", "tarjeta", [9, 5.5]), pz("Cliente frecuente", 10, "", "cliente-frecuente", [9, 5.5], {sub:"Incluye stickers de 1,5 cm de diámetro"})]},
+  {id:"citas", t:"Tarjetas de citas", modos:["Cerrada", "Abierta"], items:[pz("Citas o cotizaciones", 16, "", "citas", [[7.25, 10], [14.5, 10]])]},
+  {id:"flyers", t:"Flyers", dato:[0, 1, "El flyer estándar", "del mini flyer"], items:[pz("Mini flyer", 3, "Mini", "mini-flyer", [7.25, 10]), pz("Flyer estándar", 3, "Estándar", "flyer", [10, 14.5])]},
+  {id:"stickers", t:"Stickers", dato:[0, 3, "El sticker de 6 × 6", "del de 3 × 3"], items:[...[3, 4, 5, 6].map(x => pz(`${x} × ${x}`, 2, `${x}x${x}`, "sticker", [x, x], REC))]},
+  {id:"envio", t:"Etiqueta de envío", items:[pz("Sticker de envío", 11, "", "", [10, 8], {html:etiquetaEnvio})]},
+  {id:"bolsas", t:"Bolsas", dato:[0, 2, "La talla L", "de la talla S"], items:[bolsa("Talla S", 22, 30), bolsa("Talla M", 30, 32), bolsa("Talla L", 30, 41)]},
+  {id:"credenciales", t:"Piochas y credenciales", items:[
+    pz("Piocha", 9, "", "piocha", [7, 2], REC),  pz("Credencial PVC", 13, "", "credencial", [5.5, 9], {cl:"cred cubre"})]},
+  {id:"regalos", t:"Regalos", items:[pz("Cuadro Spotify", 17, "", "cuadro", [11, 16]), pz("Mousepad", 19, "", "mousepad", [21, 17], {cl:"cred"}), pz("Tazón", 1, "", "tazon", [0, 0], {txt:"11 onzas (325 ml)<br>Área de estampado: 20 × 9 cm aprox.", sinEscala:true})]}
+];
+const TARJETA = [8.56, 5.4];   /* tarjeta de banco: medida estándar, sirve de referencia */
+const T = {i:0, k:0, encima:false, ficha:null}, cm = n => String(n).replace(".", ","), medT = m => m.map(cm).join(" × ") + " cm";
+const COLT = ["var(--celeste-deep)", "var(--lila-deep)", "var(--ink)", "var(--celeste)", "var(--lila)"];
+/* desde un producto se ven solo sus formatos (o el grupo completo si dice juntos:true) */
+function grupoTam(){ const c = COMPARA[T.i]; if (!T.ficha || c.juntos) return c;
+  const items = c.items.filter(x => x.prod == T.ficha.id); return {...c, items, dato: items.length === c.items.length ? c.dato : null}; }
+const tieneTam = id => COMPARA.find(c => c.items.some(x => x.prod == id && !x.sinEscala));
+function pintarTam(nuevo){
+  const c = grupoTam(), its = c.items.filter(x => !x.sinEscala), esc_ = $("#tamEsc");
+  document.querySelectorAll("#tamProds button").forEach((b, i) => b.setAttribute("aria-pressed", i === T.i));
+  const seg = (attr, ops, on, et) => `<div class="tam-seg" role="group" aria-label="${et}">${ops.map((o, i) => `<button type="button" ${attr}="${i}" aria-pressed="${i === on}">${o}</button>`).join("")}</div>`;
+  $("#tamModos").innerHTML = (c.modos ? seg("data-k", c.modos, T.k, "Cómo verlo") : "<span></span>") + (its.length > 1 ? seg("data-e", ["Lado a lado", "Uno sobre otro"], +T.encima, "Orden") : "");
+  const cota = (cl, t) => `<div class="${cl}"><span>${t || ""}</span></div>`;
+  if (nuevo === true) esc_.innerHTML = its.map((x, i) => `<div class="tam-pz" style="--tc:${COLT[i]}"><div class="c">${x.html()}</div><b class="tag${c.id === "bolsas" ? " fuera manilla" : " fuera"}">${x.n}</b>${cota("al")}${cota("an")}${x.caras ? `<div class="caras">${cota("an", cm(x.m[0][0]) + " cm").repeat(x.caras)}</div>` : ""}</div>`).join("")
+    + `<div class="tam-pz tam-ref"><div class="cara"></div><small>Tarjeta de banco, para comparar</small></div>`;
+  if (nuevo === true){ esc_.classList.remove("entra"); void esc_.offsetWidth; esc_.classList.add("entra"); }
+  esc_.classList.toggle("fijo", nuevo === true || nuevo === "medida");   /* solo se anima al tocar los botones */
+  $("#tamSel").value = T.i;
+  const els = [...esc_.children], ref = els.pop(), W = esc_.clientWidth, cel = W < 620, n = its.length, NIV = 36, COTA = 38, SEP = cel ? 6 : 24;
+  /* todo se reserva según la pieza ABIERTA: al abrir, cerrar o apilar no cambia la escala ni el alto de la página */
+  const S = its.map(x => x.m[x.m.length - 1]), M = its.map(x => x.m[T.k] || x.m[0]), area = m => m[0] * m[1], suma = l => l.reduce((s, m) => s + m[0], 0);
+  const arriba = c.id === "bolsas" ? 76 : c.pastillas ? 56 : 36, extra = its.some(x => x.caras) ? NIV : 0;
+  const filasDe = enc => { if (enc || n < 2) return [S];
+    if (cel && n === 2 && suma(S) > 30) return S.map(m => [m]);
+    if (cel && n === 3 && suma(S) > 45) return [S.slice(0, 1), S.slice(1)];
+    const por = n > 3 && (cel || suma(S) > 75) ? Math.ceil(n / 2) : n, f = []; for (let i = 0; i < n; i += por) f.push(S.slice(i, i + por)); return f; };
+  /* todo va centrado: se deja el mismo espacio para las medidas a ambos lados. Uno sobre otro, los altos se reparten: uno a la izquierda, el siguiente a la derecha */
+  const lat = Math.ceil(n / 2) * NIV + 4, maxW = Math.max(...S.map(m => m[0])), maxH = Math.max(...S.map(m => m[1])), modosE = n > 1 ? [false, true] : [false];
+  const fijo = (f, enc) => enc ? 2 * lat : 2 * COTA + (f.length - 1) * (COTA + SEP), ancho = (f, enc) => enc ? maxW : suma(f);
+  const px = Math.min(cel ? 22 : 30, ...modosE.flatMap(enc => { const fs = filasDe(enc);
+    return fs.flatMap(f => [(W - fijo(f, enc)) / ancho(f, enc), (cel ? 300 : fs.length > 1 ? 280 : 400) / maxH]); }));
+  const rw = TARJETA[0] * px, rh = TARJETA[1] * px;
+  const plano = enc => { const fs = filasDe(enc), pie = (enc ? n * NIV : NIV) + 10 + extra, pos = []; let piso = 0, k = 0;
+    fs.forEach(f => { piso += arriba + (enc ? maxH : Math.max(...f.map(m => m[1]))) * px;
+      const fila = M.slice(k, k + f.length); let x = (W - (enc ? Math.max(...fila.map(m => m[0])) : suma(fila)) * px - (enc ? 0 : (f.length - 1) * (COTA + SEP))) / 2;
+      fila.forEach(([w, h]) => { k++; pos.push([x, piso - h * px]); if (!enc) x += w * px + COTA + SEP; }); piso += pie; });
+    return {pos, piso, alto: piso + 18 + rh + 34}; };
+  const enc = T.encima, planos = modosE.map(plano), pl = planos[+enc], H = Math.max(...planos.map(p => p.alto)), dy = (H - pl.alto) / 2;
+  esc_.classList.toggle("encima", enc); esc_.classList.toggle("pastillas", !!c.pastillas);
+  els.forEach((el, i) => { const [w, h] = M[i], abierta = its[i].m.length > 1 && T.k === 1;
+    Object.assign(el.style, {width:w * px + "px", height:h * px + "px", left:pl.pos[i][0] + "px", top:dy + pl.pos[i][1] + "px", zIndex:enc ? 1 + M.filter(m => area(m) > w * h).length : 1});
+    el.style.setProperty("--n", enc ? i : 0); const al = el.querySelector(".al"), der = enc && i % 2 === 1;
+    al.classList.toggle("der", der); al.style.setProperty("--n", enc ? i >> 1 : 0); al.style.setProperty("--d", (Math.max(...M.map(m => m[0])) - w) * px + "px"); el.style.setProperty("--e", its[i].caras && abierta ? 1 : 0); el.style.setProperty("--pw", its[i].m[0][0] * px + "px"); el.classList.toggle("abierta", abierta);
+    /* pastillas: una sobre cada pieza o, si van una sobre otra, juntas arriba del grupo */
+    if (c.pastillas){ const cima = Math.min(...pl.pos.map(p => p[1])), g = pl.pos.map((p, q) => [p[0], p[0] + M[q][0] * px]), medio = (Math.min(...g.map(x => x[0])) + Math.max(...g.map(x => x[1]))) / 2;
+      Object.assign(el.querySelector(".tag").style, {left:(enc ? medio + (i - (n - 1) / 2) * 88 - pl.pos[i][0] : w * px / 2) + "px", bottom:h * px + 14 + (enc ? pl.pos[i][1] - cima : 0) + "px"}); }
+    el.querySelector(".al span").textContent = cm(h) + (h * px > 44 ? " cm" : ""); el.querySelector(".tam-pz>.an span").textContent = (enc && !c.pastillas && !/^\d/.test(its[i].n) ? its[i].n + ": " : "") + cm(w) + (enc || w * px > 32 ? " cm" : ""); });
+  Object.assign(ref.style, {width:rw + "px", height:rh + "px", left:(W - rw) / 2 + "px", top:dy + pl.piso + 14 + "px"});
+  esc_.style.height = H + "px";
+  /* dato: cuántas veces cabe el espacio de una medida en la otra (solo donde comparar tiene sentido) */
+  $("#tamDato").innerHTML = ""; $("#tamDato").hidden = !c.dato;
+  if (c.dato){ const [a, b, na, nb] = c.dato, r = Math.round(area(M[b]) / area(M[a]) * 10) / 10;
+    $("#tamDato").innerHTML = `<b>${na}</b> tiene <b>${r === 2 ? "el doble de" : cm(r) + " veces el"} espacio</b> ${nb}.`; }
+  $("#tamLista").innerHTML = c.items.map((it, i) => { const p = it.prod && byId(it.prod), v = p && p.vars.find(v => v.v.includes(it.v)), t = v && v.p[0];
+    if (it.prod && !p || it.soloDibujo) return "";   /* soloDibujo: se muestra como referencia, sin precio ni botón */
+    return `<div class="tam-op">${it.sinEscala ? `<img class="tam-foto" src="${TAM_IMG + it.f}.webp" alt="">` : ""}<h3>${it.n}</h3>${it.sub ? `<p class="uso">${it.sub}</p>` : ""}${it.txt ? `<p>${it.txt}</p>` : it.m.length > 1 ? c.modos.map((o, k) => `<p>${o}: ${medT(it.m[k])}</p>`).join("") : `<p>${medT(it.m[0])}</p>`}
+      <p class="de">${t ? `${t[0]} ${t[0] > 1 ? "unidades" : "unidad"} desde <b>${clp(precioFinal(p, t[1]))}</b>` : ""}</p>
+      ${(v || it.pl && plId(it.pl)) && !(T.ficha && it.prod == T.ficha.id && p.vars.length < 2) ? `<button class="btn btn-line" type="button" data-elige="${i}">${!v ? "Ver una agenda" : p.vars.length > 1 ? "Elegir este" : "Ver producto"}</button>` : ""}</div>`; }).join("");
+  if (esc_.clientWidth !== W && !pintarTam.otra){ pintarTam.otra = true; pintarTam("medida"); pintarTam.otra = false; }   /* apareció la barra de desplazamiento: se recalcula una vez */
+}
+function abrirTamanos(id, desdeFicha){
+  T.i = Math.max(0, COMPARA.findIndex(c => c.id === id)); T.k = 0; T.encima = false; T.ficha = desdeFicha || null;
+  $("#tamVolver span").textContent = desdeFicha ? "Volver al producto" : "Volver a la tienda";
+  $("#tamCuerpo").classList.toggle("solo", !!desdeFicha);
+  $("#tamSub").textContent = desdeFicha ? byId(desdeFicha.id).n + ": mira su tamaño junto a una tarjeta de banco." : "Elige un producto y mira sus tamaños, todos a la misma escala.";
+  $("#tamProds").innerHTML = COMPARA.map((c, i) => `<button type="button" data-i="${i}">${c.t}</button>`).join("");
+  $("#tamSel").innerHTML = COMPARA.map((c, i) => `<option value="${i}">${c.t}</option>`).join("");
+  abrir(tam); pintarTam(true);
+}
+/* de la sección a la ficha: la ficha ya está en su lugar y la sección solo se desvanece (nada se desliza) */
+function elegirFormato(prod, v){ ficha.dataset.directo = ""; tam.classList.add("funde"); clearTimeout(elegirFormato.t);
+  elegirFormato.t = setTimeout(() => { delete ficha.dataset.directo; tam.classList.remove("funde"); }, 450);
+  abrirFicha(prod); grande.classList.remove("suave", "entra"); const k = F.p.vars.findIndex(x => x.v.includes(v)), b = $(`#fVars [data-v="${k}"]`); if (b) b.click(); }
+const elegirTam = i => { T.i = i; T.k = 0; if (COMPARA[i].items.length < 2) T.encima = false; pintarTam(true); };
+/* al elegir un tamaño, su opción se destaca con un brillo apenas termina de abrirse la ficha */
+function destacarElegido(){ const b = $('#fVars [aria-pressed="true"]'); if (!b) return;
+  /* solo si la opción no se ve completa, se baja hasta ella antes de mostrar la ficha */
+  const caja = esCel() ? ficha : $("#detalle"), r = b.getBoundingClientRect(), z = caja.getBoundingClientRect();
+  if (r.top < z.top + 60 || r.bottom > z.bottom - 110) caja.scrollTop += r.top - z.top - z.height / 2;
+  setTimeout(() => { if (!b.isConnected) return; b.classList.add("elegida"); setTimeout(() => b.classList.remove("elegida"), 1700); }, 450); }
+$("#tamProds").onclick = e => { const b = e.target.closest("button"); if (b) elegirTam(+b.dataset.i); };
+$("#tamSel").onchange = e => elegirTam(+e.target.value);
+$("#tamModos").onclick = e => { const b = e.target.closest("button"); if (!b) return; const attr = "k" in b.dataset ? "data-k" : "data-e", val = b.getAttribute(attr);
+  if (attr === "data-k") T.k = +val; else T.encima = val === "1"; pintarTam(); $(`#tamModos [${attr}="${val}"]`).focus({preventScroll:true}); };
+$("#tamLista").onclick = e => { const b = e.target.closest("[data-elige]"); if (!b) return; const it = grupoTam().items[+b.dataset.elige]; elegirFormato(it.prod, it.v); destacarElegido(); };
+$("#tamVolver").onclick = () => T.ficha ? elegirFormato(T.ficha.id, T.ficha.v) : cerrar();
+$("#verTam").onclick = e => { e.preventDefault(); abrirTamanos("carnets"); };
+$("#detalle").addEventListener("click", e => { const b = e.target.closest("[data-tam]"); if (b) abrirTamanos(b.dataset.tam, {id:F.p.id, v:F.p.vars[F.v].v}); });
+addEventListener("resize", () => { if (tam.classList.contains("on")) pintarTam("medida"); });
+if (location.hash.startsWith("#tamanos")) abrirTamanos(location.hash.split("-")[1] || "carnets");
 /* ---------- PREGUNTAS FRECUENTES: para cambiar o sumar una, se edita solo esta lista ("|" separa párrafos) ---------- */
 const PREGUNTAS = [
   ["¿Cómo agendo mi pedido?", "Elige producto, tamaño y cantidad, y envíanos tu pedido por WhatsApp. Se agenda con el pago completo por adelantado; luego diseñamos, apruebas la vista previa e imprimimos."],
@@ -2426,7 +2674,7 @@ const conTope = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]
 const pProd = cargaProductos().then(lista => {
   if (!lista.length) return;
   PRODUCTOS.splice(0, PRODUCTOS.length, ...lista);
-  pintarDesde(); if (vista === "catalogo") pintarGrilla();
+  pintarDesde(); if (vista === "catalogo") pintarGrilla(); if (tam.classList.contains("on")) pintarTam("medida");
   console.info(`Catálogo cargado desde Google Sheets: ${lista.length} productos.`);
 }).catch(e => console.warn("No se pudo leer la planilla; se muestra el catálogo de respaldo.", e));
 agLista = cargaPlanners().then(lista => {
