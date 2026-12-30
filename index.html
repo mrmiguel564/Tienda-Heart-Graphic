@@ -1180,7 +1180,7 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
   <span class="pol-pin">📋 información para clientes</span>
   <h1><em>Políticas</em> de Heart Graphic</h1>
   <p>Todo lo que necesitas saber antes de encargar: qué incluye el diseño gratis, cómo aprobamos tu pedido, cómo funcionan los envíos y qué pasa si algo sale mal.</p>
-  <span class="pol-fecha">Última actualización: 27 de diciembre de 2026</span>
+  <span class="pol-fecha">Última actualización: 29 de diciembre de 2026</span>
 </header>
 
 <div class="pol-main">
@@ -1316,7 +1316,14 @@ body.cargando-precios #fAgregar,body.cargando-precios #fWa,body.cargando-precios
 
   <section class="pol-sec" id="pol-10">
     <h2><span class="pol-n">10</span>Datos personales</h2>
-    <p>Los datos que nos entregas (nombre, teléfono, correo, dirección de despacho) se utilizan exclusivamente para gestionar tu cotización, producir tu pedido y coordinar la entrega. No los vendemos ni los cedemos a terceros ajenos a ese proceso, salvo la empresa de transporte que realiza el despacho.</p>
+    <p>Los datos que nos entregas (nombre, teléfono, correo, dirección de despacho) se utilizan exclusivamente para gestionar tu cotización, producir tu pedido y coordinar la entrega. <b>No vendemos tus datos personales</b> ni los cedemos a terceros ajenos a ese proceso, salvo la empresa de transporte que realiza el despacho.</p>
+    <p><b>Estadísticas de visitas.</b> Para mejorar nuestra tienda usamos Google Analytics, una herramienta que registra mediante cookies información general de navegación: las páginas y productos vistos, si entras desde un celular o un computador, la ciudad o región aproximada (nunca tu dirección exacta) y el sitio desde el que llegaste.</p>
+    <ul>
+      <li><b>No enviamos a Google Analytics</b> tu nombre, teléfono, correo ni dirección.</li>
+      <li><b>No usamos esta información para mostrarte publicidad personalizada.</b></li>
+      <li><b>No vendemos esta información.</b></li>
+    </ul>
+    <p>Si lo prefieres, puedes bloquear o borrar las cookies desde la configuración de tu navegador. La tienda seguirá funcionando con normalidad.</p>
     <p>Puedes solicitarnos en cualquier momento el acceso, la rectificación o la eliminación de tus datos escribiéndonos por WhatsApp, conforme a la normativa chilena sobre protección de datos personales.</p>
   </section>
 
@@ -2696,5 +2703,6 @@ Promise.all([cargaOfertas().catch(() => []), pProd, agLista]).then(([l]) => {
 conTope(cargaTestimonios().then(l => { if (l.length) TESTIMONIOS = l; }).catch(e => console.warn("Testimonios de respaldo:", e)), 4000).then(iniciarTestimonios);
 </script>
 <script src="assets/js/paginas.js"></script>
+<script src="assets/js/medicion.js"></script>
 </body>
 </html>
